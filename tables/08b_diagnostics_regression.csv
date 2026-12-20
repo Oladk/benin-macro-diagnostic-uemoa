@@ -1,0 +1,5 @@
+"test","pvalue"
+"Breusch-Godfrey (autocorrélation des résidus, ordre 1), modèle A",0.776
+"Breusch-Godfrey ordre 1, modèle B",0.904
+"Breusch-Pagan (variance non constante), modèle A",0.129
+"Jarque-Bera (normalité des résidus), modèle A",0.54

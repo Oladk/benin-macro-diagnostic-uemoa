@@ -1,0 +1,6 @@
+"source_et_periode","observations","ruptures_retenues_BIC","derniere_annee_avant_rupture","moyennes_par_regime","supF_pvalue"
+"FMI, 1981-2024",44,1,"1989","0.8 % puis 4.9 %",0
+"Banque mondiale, 1981-2024",44,0,"aucune","4.5 %",0.302
+"Banque mondiale, 1962-2024",63,0,"aucune","4.0 %",0.065
+"FMI, 1990-2024",35,1,"2016","4.4 % puis 6.3 %",0.068
+"Banque mondiale, 1990-2024",35,1,"2016","4.5 % puis 6.4 %",0.078

@@ -1,0 +1,14 @@
+"serie","nb_ruptures","BIC","retenu"
+"Croissance du PIB réel, 1990-2024",0,147.5,FALSE
+"Croissance du PIB réel, 1990-2024",1,147,TRUE
+"Croissance du PIB réel, 1990-2024",2,151.5,FALSE
+"Croissance du PIB réel, 1990-2024",3,156.7,FALSE
+"Croissance du PIB réel, 1990-2024",4,163.7,FALSE
+"Croissance du PIB réel, 1990-2024",5,171.2,FALSE
+"Inflation",0,300.7,TRUE
+"Inflation",1,305.5,FALSE
+"Inflation",2,303.3,FALSE
+"Inflation",3,309.7,FALSE
+"Inflation",4,316.7,FALSE
+"Inflation",5,324.1,FALSE
+"Inflation",6,331.6,FALSE

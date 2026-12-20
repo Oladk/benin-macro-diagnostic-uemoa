@@ -1,0 +1,6 @@
+"mesure","valeur"
+"Écart type de l'inflation entre les 8 pays, 1998-2009 (moyenne)",1.77
+"idem, 2010-2024 (moyenne)",1.47
+"Pente annuelle (points par an)",0.001
+"p-value de la pente (Newey-West)",0.974
+"p-value de la différence entre les deux moyennes (test de Welch)",0.356
