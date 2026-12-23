@@ -54,12 +54,15 @@ sauve(g3, "03_hp_temps_reel.png")
 # 4. Solde budgétaire du Bénin contre le seuil
 bm <- read.csv(file.path(TAB, "04b_benin_marges_criteres.csv"))
 n_ok <- sum(bm$solde[bm$annee >= 2015] >= -3)
-g4 <- ggplot(bm, aes(annee, solde, fill = solde >= -3)) + geom_col(width = 0.75) +
+g4 <- ggplot(bm, aes(annee, solde, fill = solde >= -3)) +
+  annotate("rect", xmin = 2019.5, xmax = 2024.5, ymin = -Inf, ymax = Inf, fill = "#ECEAE4") +
+  annotate("text", x = 2022, y = 0.8, label = "Règles suspendues\n(depuis avril 2020)", size = 3.1, colour = "#444444") +
+  geom_col(width = 0.75) +
   geom_hline(yintercept = -3, linetype = "dashed", colour = "#444444") +
   annotate("text", x = 2005.2, y = -2.55, label = "Seuil : -3 % du PIB", hjust = 0, size = 3.3, colour = "#444444") +
   scale_fill_manual(values = c("TRUE" = VERT, "FALSE" = ROUGE), guide = "none") +
-  labs(title = paste0("Depuis 2015, le Bénin respecte le seuil de déficit de 3 % du PIB ", n_ok, " années sur 10"),
-       subtitle = "Solde budgétaire global (dons compris), % du PIB. Vert : seuil respecté. Rouge : seuil dépassé.",
+  labs(title = "Le Bénin passe sous le seuil de déficit en 2018 et 2019, l'échéance de la phase de convergence",
+       subtitle = "Solde budgétaire global (dons compris), % du PIB. Vert : seuil respecté. Rouge : seuil dépassé. Gris : règles de l'UEMOA suspendues.",
        x = NULL, y = "% du PIB", caption = paste(SRC, "Critère clé du Pacte de convergence de 2015.")) + theme_etude
 sauve(g4, "04_solde_budgetaire_seuil.png")
 

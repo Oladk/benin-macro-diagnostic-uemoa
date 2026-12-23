@@ -1,4 +1,4 @@
-# Depuis 2017, la croissance du Bénin tourne autour de 6,3 % par an, mais le déficit dépasse presque toujours le seuil de l'UEMOA
+# Depuis 2017, la croissance du Bénin tourne autour de 6,3 % par an, mais la dette gagne 20 points de PIB en cinq ans
 
 **Données réelles et publiques :** FMI (Perspectives de l'économie mondiale) et Banque mondiale (WDI), huit pays de l'UEMOA et le Nigeria, observé de 1990 à 2024. Mission fictive : le lecteur est une cellule de conjoncture d'un ministère de l'Économie. Étude indépendante, sans lien avec une administration réelle.
 
@@ -6,13 +6,13 @@
 
 **Ce que montrent les chiffres.**
 - Croissance : 4,4 % par an de 1990 à 2016, 6,3 % de 2017 à 2024, avec le FMI comme avec la Banque mondiale. C'est probable sans être certain : le test à date inconnue donne p = 0,07. La rupture « de 1989 » que donne la seule série du FMI est un artefact : les deux sources se contredisent avant 1990.
-- Pacte de convergence : le déficit respecte le seuil de 3 % du PIB 3 années sur 10 depuis 2015 (3,1 % en 2024). La dette est passée de 40 % à 60 % du PIB entre 2019 et 2024. Depuis 2020, au plus 1 État sur 8 respecte les trois critères.
+- Pacte de convergence : pendant la phase de convergence (2015 à 2019), le déficit dépasse 3 % du PIB en 2015, 2016 et 2017, puis passe sous le seuil en 2018 et 2019, l'échéance fixée. Les règles sont suspendues depuis avril 2020 (3,1 % en 2024, définition du FMI). La dette est passée de 40 % à 60 % du PIB entre 2019 et 2024. Depuis 2020, au plus 1 État sur 8 respecte les trois critères.
 - Mesure en direct : le filtre HP, calculé avec les seules données connues à la date, donne le mauvais signe de l'écart de production dans 28 % des années ; la révision moyenne est de 1,3 point de PIB. L'écart de 2024 est le moins sûr de la série.
 
 ![Croissance du PIB réel du Bénin et moyennes par régime](figures/01_croissance_regimes.png)
 
 **Recommandations** (chacune liée à l'équipe qui peut agir) :
-1. Direction du budget : suivre le déficit chaque trimestre. C'est le critère clé, manqué 7 années sur 10 depuis 2015. La dette a pris 20 points de PIB en cinq ans ; il reste 9,5 points avant le seuil de 70 %.
+1. Direction du budget : suivre le déficit et la dette chaque trimestre, les règles devant s'appliquer de nouveau. Le déficit n'est passé sous 3 % qu'en 2018. La dette a pris 20 points de PIB en cinq ans ; il reste 9,5 points avant le seuil de 70 %.
 2. Cellule de conjoncture : ne jamais publier un écart de production avec un seul filtre, ni sans fourchette. Afficher le HP et Hamilton côte à côte, avec une marge d'erreur de l'ordre de 1,3 point de PIB.
 3. Cellule de conjoncture : parler d'une « accélération probable depuis 2017 », pas d'un nouveau régime. Refaire le test de rupture à chaque nouvelle année de données.
 4. Service des statistiques : prendre l'inflation des partenaires de l'UEMOA comme premier repère, pas celle du Nigeria. Un point d'inflation de plus chez les partenaires va avec environ 0,7 point de plus au Bénin. L'année 2022 reste un cas à expliquer, avec des données mensuelles.
@@ -76,7 +76,7 @@ Ce que cela aide à décider : quoi dire sur la croissance dans la note (« acc�
 | Résultat | Chiffre | Où |
 |---|---|---|
 | Croissance moyenne avant et depuis 2017 | 4,4 % puis 6,3 % (supF p = 0,07) | rapport 3.2, `tables/02_regimes_bai_perron.csv` |
-| Années de déficit sous le seuil, depuis 2015 | 3 sur 10 | rapport 3.4, `tables/04b_benin_marges_criteres.csv` |
+| Années de déficit au-dessus du seuil, phase de convergence (2015-2019) | 3 sur 5 (2015 à 2017) | rapport 3.4, `tables/04b_benin_marges_criteres.csv` |
 | Années de masse critique atteinte, 2005-2024 | 6 sur 20 (2006, 2007, 2010, 2013, 2014, 2019) | rapport 3.4, `tables/05_masse_critique.csv` |
 | Accord entre les filtres HP et Hamilton | corrélation 0,66, même signe 79 % | rapport 3.3, `tables/03b_accord_des_filtres.csv` |
 | HP en temps réel : mauvais signe | 28 % des années, révision moyenne 1,3 point | rapport 3.3, `tables/03d_hp_biais_fin_de_serie.csv` |
@@ -131,7 +131,7 @@ Dans le classeur Excel, la feuille « Données brutes » (valeurs telles que pub
 
 ## Description GitHub proposée
 
-La croissance du Bénin s'est probablement accélérée depuis 2017, mais le déficit dépasse presque toujours le seuil de l'UEMOA. Diagnostic statistique en R, données FMI et Banque mondiale.
+La croissance du Bénin s'est probablement accélérée depuis 2017, mais la dette a gagné 20 points de PIB en cinq ans, pendant la suspension des règles de l'UEMOA. Diagnostic statistique en R, données FMI et Banque mondiale.
 
 Topics : `data-analysis`, `r`, `statistics`, `time-series`, `econometrics`, `case-study`, `benin`, `uemoa`.
 

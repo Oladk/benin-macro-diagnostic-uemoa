@@ -106,6 +106,9 @@ cyc = rd("03_cycle_benin.csv")
 hp24, ham24 = cyc.cycle_hp.iloc[-1], cyc.cycle_hamilton.iloc[-1]
 bm = rd("04b_benin_marges_criteres.csv")
 n_def_ok = int((bm[bm.annee >= 2015].solde >= -3).sum())
+# Relecture du 23/12 : 2015 à 2019 est la phase de convergence du pacte de 2015 (échéance fixée à 2019) ;
+# les règles sont suspendues depuis avril 2020 (Covid-19). Les déficits de 2020 à 2024 ne sont pas des manquements.
+n_regle_dep = int((bm[(bm.annee >= 2015) & (bm.annee <= 2019)].solde < -3).sum())
 b24, b19 = bm[bm.annee == 2024].iloc[0], bm[bm.annee == 2019].iloc[0]
 t1 = rd("04_respect_des_criteres_par_pays.csv")
 b1524 = t1[(t1.pays == "Bénin") & (t1.periode == "2015-2024")].iloc[0]
@@ -192,18 +195,20 @@ def to_pdf(html, pdf_path, work_name):
 
 
 # ------------------------------------------------------------------ textes communs
+SUSP = "depuis avril 2020"
 TITRE = "Croissance et inflation du Bénin : diagnostic statistique et critères de convergence de l'UEMOA"
 BREF = (f"Depuis 2017, la croissance du Bénin tourne autour de {fr(g_apres)} % par an, contre {fr(g_avant)} % de 1990 à 2016 : "
         f"c'est probable, sans être certain (p = {fr(supf90, 2)}). Les comptes publics, eux, restent sous tension : le seuil de déficit de 3 % du PIB "
-        f"n'a été respecté que {n_def_ok} années sur 10 depuis 2015, et la dette est passée de {fr(dette19, 0)} % à {fr(dette24, 0)} % du PIB entre 2019 et 2024.")
+        f"est dépassé de 2015 à 2017, puis respecté en 2018 et 2019, l'échéance de la phase de convergence. Les règles sont suspendues {SUSP}, "
+        f"et la dette est passée de {fr(dette19, 0)} % à {fr(dette24, 0)} % du PIB entre 2019 et 2024.")
 
 CONSTATS = [
     ("Une croissance plus forte depuis 2017.",
      f"{fr(g_apres)} % par an en moyenne de 2017 à 2024, contre {fr(g_avant)} % de 1990 à 2016. La Banque mondiale et le FMI donnent le même résultat. "
      f"Le test formel est à la limite (p = {fr(supf90, 2)}) : il faut le refaire chaque année."),
-    ("Le déficit dépasse le seuil de 3 % presque tout le temps.",
-     f"Depuis 2015, le seuil est respecté {n_def_ok} années sur 10. En 2024, le déficit est de {fr(-b24.solde)} % du PIB, "
-     f"soit {fr(-b24.marge_solde)} point de trop (chiffre du FMI). L'inflation et la dette restent sous leurs seuils."),
+    ("Le déficit est passé sous le seuil de 3 % à l'échéance de 2019.",
+     f"Phase de convergence (2015 à 2019) : au-dessus de 3 % du PIB de 2015 à 2017, sous le seuil en 2018 et 2019. Règles suspendues {SUSP} (Covid-19) : "
+     f"les déficits suivants ({fr(-b24.solde)} % en 2024) ne sont pas des manquements. L'inflation et la dette restent sous leurs seuils."),
     ("L'Union n'atteint plus sa masse critique.",
      f"La « masse critique » (4 États au moins qui respectent les trois critères) n'est atteinte que {n_mc} années sur {n_annees_mc} entre 2005 et 2024, "
      f"et plus du tout depuis 2020 : au plus {max_depuis_2020} État sur 8."),
@@ -212,8 +217,8 @@ CONSTATS = [
      f"L'écart de 2024 (+{fr(hp24)} % avec le HP, +{fr(ham24)} % avec Hamilton) est le moins sûr de la série."),
 ]
 RECO = [
-    ("Direction du budget : suivre le déficit chaque trimestre.",
-     f"C'est le critère clé, manqué {10 - n_def_ok} années sur 10 depuis 2015. La dette a pris {fr(dette24 - dette19, 0)} points de PIB en cinq ans ; il reste {fr(b24.marge_dette)} points avant le seuil de 70 %."),
+    ("Direction du budget : suivre le déficit et la dette chaque trimestre, les règles devant s'appliquer de nouveau.",
+     f"Le déficit n'est passé sous 3 % qu'en 2018. La dette a pris {fr(dette24 - dette19, 0)} points de PIB en cinq ans ; il reste {fr(b24.marge_dette)} points avant le seuil de 70 %."),
     ("Cellule de conjoncture : ne jamais publier un écart de production avec un seul filtre, ni sans fourchette.",
      f"Afficher le HP et Hamilton côte à côte, avec une marge d'erreur de l'ordre de {fr(rev)} point de PIB."),
     ("Cellule de conjoncture : parler d'une « accélération probable depuis 2017 », pas d'un nouveau régime.",
@@ -320,7 +325,7 @@ def rapport():
     s4 = f"""
 <h2 class="pb">3.4 Les critères de convergence de l'UEMOA</h2>
 {fig('04_solde_budgetaire_seuil.png', 'Figure 4. Solde budgétaire du Bénin contre le seuil de −3 % du PIB.')}
-<p>Sur les trois critères de premier rang, le Bénin respecte l'inflation et la dette. Il manque le déficit. En 2005-2014, le critère clé était respecté {int(b0514.solde_ok_pct)} % du temps ; en 2015-2024, {int(b1524.solde_ok_pct)} %. Les trois critères réunis : {int(b0514.trois_criteres_pct)} % en 2005-2014, {int(b1524.trois_criteres_pct)} % en 2015-2024.</p>
+<p>Sur les trois critères de premier rang, le Bénin respecte l'inflation et la dette. Il manque le déficit. En 2005-2014, le critère clé était respecté {int(b0514.solde_ok_pct)} % du temps ; en 2015-2024, {int(b1524.solde_ok_pct)} %. Ce dernier chiffre se lit avec prudence. De 2015 à 2019, phase de convergence dont l'échéance était fixée à 2019, le déficit dépasse le seuil en 2015, 2016 et 2017, puis le respecte en 2018 et 2019. Les règles sont suspendues depuis avril 2020 (Covid-19) ; un nouvel acte a été signé le 22 octobre 2026 par le président de la Conférence des chefs d'État, en attente des autres signatures. Les trois critères réunis : {int(b0514.trois_criteres_pct)} % en 2005-2014, {int(b1524.trois_criteres_pct)} % en 2015-2024.</p>
 <p>En 2024, les marges sont : inflation à {fr(b24.marge_inflation)} point sous le seuil, dette à {fr(b24.marge_dette)} points sous le seuil, déficit à {fr(-b24.marge_solde)} point au-delà. La dette a monté de {fr(dette19, 0)} % du PIB en 2019 à {fr(dette24, 0)} % en 2024. Le FMI prévoit {fr(sit_idx.loc[2027, 'dette'], 0)} % en 2027, mais cette projection n'est pas un résultat de cette étude.</p>
 {tab_pays}
 {fig('05_masse_critique.png', "Figure 5. Nombre d'États de l'UEMOA qui respectent les trois critères à la fois.")}
@@ -389,7 +394,7 @@ def note():
     build_memo(OUT / "Note_diagnostic_macro_Benin_UEMOA.pdf", title="Note de diagnostic macroéconomique", topic="Bénin, 1990-2024", date=DATE,
                to=nb(TO), sender=AUTHOR, subject=nb("Où en sont la croissance, l'inflation et les critères de l'UEMOA ?"),
                bottom_line=nb(BREF), findings=nb(CONSTATS), chart=png_b64("04_solde_budgetaire_seuil.png"),
-               chart_caption=nb(f"Solde budgétaire du Bénin, % du PIB. Vert : seuil de {MOINS}3 % respecté. Rouge : dépassé. Source : FMI."),
+               chart_caption=nb(f"Solde budgétaire du Bénin, % du PIB. Vert : seuil de {MOINS}3 % respecté. Rouge : dépassé. Gris : règles suspendues. Source : FMI."),
                recommendations=nb(RECO), base_and_limits=nb(BASE))
 
 
@@ -404,14 +409,14 @@ def deck():
          "note": nb(f"Pour : {TO}. Données réelles et publiques. {DATE}.")},
         {"type": "stats", "title": nb("Une croissance plus forte, mais des comptes publics sous tension"),
          "stats": nb([{"value": f"{fr(g_apres)} %", "label": f"de croissance par an depuis 2017, contre {fr(g_avant)} % de 1990 à 2016", "tone": "bleu"},
-                      {"value": f"{n_def_ok}/10", "label": "années, depuis 2015, où le déficit respecte le seuil de 3 % du PIB", "tone": "mauvais"},
+                      {"value": f"+{fr(dette24 - dette19, 0)} pts", "label": f"de dette publique entre 2019 et 2024, de {fr(dette19, 0)} % à {fr(dette24, 0)} % du PIB", "tone": "mauvais"},
                       {"value": f"{max_depuis_2020}/8", "label": "États de l'UEMOA au plus respectent les trois critères depuis 2020", "tone": "mauvais"},
                       {"value": f"{mauvais_signe} %", "label": "des années où le filtre HP, calculé en direct, se trompe de signe", "tone": "alerte"}]),
-         "takeaway": nb(f"L'accélération depuis 2017 est probable (p = {fr(supf90, 2)}), pas certaine. Le déficit est le point faible : {fr(-b24.marge_solde)} point au-dessus du seuil en 2024."),
+         "takeaway": nb(f"L'accélération depuis 2017 est probable (p = {fr(supf90, 2)}), pas certaine. La dette est le point à suivre : +{fr(dette24 - dette19, 0)} points de PIB en cinq ans, pendant la suspension des règles."),
          "source": "Source : FMI (WEO), Banque mondiale (WDI) ; calculs de l'auteur."},
         {"type": "twocol", "title": nb("Ce que les données permettent de dire, et ce qu'elles ne permettent pas"),
          "left": {"heading": "Sûr ou probable", "bullets": nb([f"Croissance : {fr(g_avant)} % puis {fr(g_apres)} %, avec les deux sources", "Inflation stable autour de 2 % depuis 1998",
-                                                                 f"Déficit au-dessus du seuil {10 - n_def_ok} années sur 10", "Inflation du Bénin liée à celle des partenaires"])},
+                                                                 "Déficit sous 3 % du PIB à l'échéance de 2019", "Inflation du Bénin liée à celle des partenaires"])},
          "right": {"heading": "Non démontré", "bullets": nb(["La cause de l'accélération de 2017", "Une convergence des inflations entre pays", "Un cycle commun avec un voisin", "L'écart de production de 2024 (fin de série)"])}},
         img("01_croissance_regimes.png", f"Depuis 2017, la croissance tourne autour de {fr(g_apres)} % par an, contre {fr(g_avant)} % avant", "Ce qu'il faut retenir",
             ["Une rupture retenue par le critère BIC, avec le FMI comme avec la Banque mondiale", f"Test supF : p = {fr(supf90, 2)}, vrai à 10 % seulement", "Avant 1990, les deux sources se contredisent : la rupture de 1989 est un artefact"], "Croissance du Bénin et moyennes par régime"),
@@ -419,8 +424,8 @@ def deck():
             [f"Corrélation entre les deux : {fr(acc.correlation, 2)}", f"2024 : +{fr(hp24)} % (HP) et +{fr(ham24)} % (Hamilton)", "Accord sur les grandes lignes, pas sur l'ampleur"], "Écart de production, deux filtres"),
         img("03_hp_temps_reel.png", f"En direct, le filtre HP se trompe de signe dans {mauvais_signe} % des années", "Pourquoi 2024 est le moins sûr",
             [f"Révision moyenne : {fr(rev)} point de PIB", "La dernière année manque de données « après »", "Toujours afficher une fourchette"], "Écart HP en temps réel contre final"),
-        img("04_solde_budgetaire_seuil.png", f"Depuis 2015, le déficit respecte le seuil de 3 % du PIB {n_def_ok} années sur 10", "Critère clé du Pacte",
-            [f"2024 : {fr(-b24.solde)} % du PIB, soit {fr(-b24.marge_solde)} point de trop", f"Dette : {fr(dette19, 0)} % du PIB en 2019, {fr(dette24, 0)} % en 2024", "Inflation et dette restent sous les seuils"], "Solde budgétaire du Bénin contre le seuil"),
+        img("04_solde_budgetaire_seuil.png", "Le déficit est passé sous 3 % du PIB en 2018 et 2019, l'échéance de la phase de convergence", "Critère clé du Pacte",
+            ["Règles suspendues depuis avril 2020", f"2024 : {fr(-b24.solde)} % du PIB (définition du FMI)", f"Dette : {fr(dette19, 0)} % du PIB en 2019, {fr(dette24, 0)} % en 2024", "Inflation et dette restent sous les seuils"], "Solde budgétaire du Bénin contre le seuil"),
         img("05_masse_critique.png", f"Depuis 2020, au plus {max_depuis_2020} État sur 8 respecte les trois critères", "Masse critique",
             [f"Atteinte en {', '.join(str(a) for a in annees_mc)}", "Seuil : 4 États pesant 65 % du PIB", "Seuils du texte de 2015, sans assouplissements"], "Nombre d'États respectant les trois critères"),
         img("06_dispersion_inflation.png", "Depuis 1998, l'écart d'inflation entre les huit pays ne se réduit pas", "Pas de convergence de plus",

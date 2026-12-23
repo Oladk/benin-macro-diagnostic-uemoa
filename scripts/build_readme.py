@@ -7,7 +7,7 @@ from build_deliverables import fr, nb, pv
 ROOT = Path(__file__).resolve().parents[1]
 mc_txt = ", ".join(str(a) for a in b.annees_mc)
 
-txt = f"""# Depuis 2017, la croissance du Bénin tourne autour de {fr(b.g_apres)} % par an, mais le déficit dépasse presque toujours le seuil de l'UEMOA
+txt = f"""# Depuis 2017, la croissance du Bénin tourne autour de {fr(b.g_apres)} % par an, mais la dette gagne 20 points de PIB en cinq ans
 
 **Données réelles et publiques :** FMI (Perspectives de l'économie mondiale) et Banque mondiale (WDI), huit pays de l'UEMOA et le Nigeria, observé de 1990 à 2024. Mission fictive : le lecteur est une cellule de conjoncture d'un ministère de l'Économie. Étude indépendante, sans lien avec une administration réelle.
 
@@ -15,7 +15,7 @@ txt = f"""# Depuis 2017, la croissance du Bénin tourne autour de {fr(b.g_apres)
 
 **Ce que montrent les chiffres.**
 - Croissance : {fr(b.g_avant)} % par an de 1990 à 2016, {fr(b.g_apres)} % de 2017 à 2024, avec le FMI comme avec la Banque mondiale. C'est probable sans être certain : le test à date inconnue donne p = {fr(b.supf90, 2)}. La rupture « de 1989 » que donne la seule série du FMI est un artefact : les deux sources se contredisent avant 1990.
-- Pacte de convergence : le déficit respecte le seuil de 3 % du PIB {b.n_def_ok} années sur 10 depuis 2015 ({fr(-b.b24.solde)} % en 2024). La dette est passée de {fr(b.dette19, 0)} % à {fr(b.dette24, 0)} % du PIB entre 2019 et 2024. Depuis 2020, au plus {b.max_depuis_2020} État sur 8 respecte les trois critères.
+- Pacte de convergence : pendant la phase de convergence (2015 à 2019), le déficit dépasse 3 % du PIB en 2015, 2016 et 2017, puis passe sous le seuil en 2018 et 2019, l'échéance fixée. Les règles sont suspendues depuis avril 2020 ({fr(-b.b24.solde)} % en 2024, définition du FMI). La dette est passée de {fr(b.dette19, 0)} % à {fr(b.dette24, 0)} % du PIB entre 2019 et 2024. Depuis 2020, au plus {b.max_depuis_2020} État sur 8 respecte les trois critères.
 - Mesure en direct : le filtre HP, calculé avec les seules données connues à la date, donne le mauvais signe de l'écart de production dans {b.mauvais_signe} % des années ; la révision moyenne est de {fr(b.rev)} point de PIB. L'écart de 2024 est le moins sûr de la série.
 
 ![Croissance du PIB réel du Bénin et moyennes par régime](figures/01_croissance_regimes.png)
@@ -82,7 +82,7 @@ Ce que cela aide à décider : quoi dire sur la croissance dans la note (« acc�
 | Résultat | Chiffre | Où |
 |---|---|---|
 | Croissance moyenne avant et depuis 2017 | {fr(b.g_avant)} % puis {fr(b.g_apres)} % (supF p = {fr(b.supf90, 2)}) | rapport 3.2, `tables/02_regimes_bai_perron.csv` |
-| Années de déficit sous le seuil, depuis 2015 | {b.n_def_ok} sur 10 | rapport 3.4, `tables/04b_benin_marges_criteres.csv` |
+| Années de déficit au-dessus du seuil, phase de convergence (2015-2019) | {b.n_regle_dep} sur 5 (2015 à 2017) | rapport 3.4, `tables/04b_benin_marges_criteres.csv` |
 | Années de masse critique atteinte, 2005-2024 | {b.n_mc} sur {b.n_annees_mc} ({mc_txt}) | rapport 3.4, `tables/05_masse_critique.csv` |
 | Accord entre les filtres HP et Hamilton | corrélation {fr(b.acc.correlation, 2)}, même signe {int(b.acc.accord_de_signe_pct)} % | rapport 3.3, `tables/03b_accord_des_filtres.csv` |
 | HP en temps réel : mauvais signe | {b.mauvais_signe} % des années, révision moyenne {fr(b.rev)} point | rapport 3.3, `tables/03d_hp_biais_fin_de_serie.csv` |
@@ -137,7 +137,7 @@ Dans le classeur Excel, la feuille « Données brutes » (valeurs telles que pub
 
 ## Description GitHub proposée
 
-La croissance du Bénin s'est probablement accélérée depuis 2017, mais le déficit dépasse presque toujours le seuil de l'UEMOA. Diagnostic statistique en R, données FMI et Banque mondiale.
+La croissance du Bénin s'est probablement accélérée depuis 2017, mais la dette a gagné 20 points de PIB en cinq ans, pendant la suspension des règles de l'UEMOA. Diagnostic statistique en R, données FMI et Banque mondiale.
 
 Topics : `data-analysis`, `r`, `statistics`, `time-series`, `econometrics`, `case-study`, `benin`, `uemoa`.
 

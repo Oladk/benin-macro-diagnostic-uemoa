@@ -63,6 +63,8 @@ check("Écart de production HP recalculé avec statsmodels (écart maximal, poin
 bm = pd.read_csv(T / "04b_benin_marges_criteres.csv")
 n_ok = int((bm[bm.annee >= 2015].solde >= -3).sum())
 check("Bénin, déficit respecté 2015-2024 (années sur 10)", "3", str(n_ok), n_ok == 3)
+n_dep = int((bm[(bm.annee >= 2015) & (bm.annee <= 2019)].solde < -3).sum())
+check("Bénin, déficit au-dessus du seuil, phase de convergence 2015-2019 (années sur 5)", "3", str(n_dep), n_dep == 3)
 cr = pd.read_csv(CLEAN / "criteres_uemoa_par_pays_annee.csv")
 nb = cr[cr.donnees_completes].groupby("annee").tous_respectes.sum()
 m = mc.set_index("annee").etats_3_criteres

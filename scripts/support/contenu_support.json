@@ -21,8 +21,8 @@
      "tone": "bleu"
     },
     {
-     "value": "3/10",
-     "label": "années, depuis 2015, où le déficit respecte le seuil de 3 % du PIB",
+     "value": "+20 pts",
+     "label": "de dette publique entre 2019 et 2024, de 40 % à 60 % du PIB",
      "tone": "mauvais"
     },
     {
@@ -36,7 +36,7 @@
      "tone": "alerte"
     }
    ],
-   "takeaway": "L'accélération depuis 2017 est probable (p = 0,07), pas certaine. Le déficit est le point faible : 0,1 point au-dessus du seuil en 2024.",
+   "takeaway": "L'accélération depuis 2017 est probable (p = 0,07), pas certaine. La dette est le point à suivre : +20 points de PIB en cinq ans, pendant la suspension des règles.",
    "source": "Source : FMI (WEO), Banque mondiale (WDI) ; calculs de l'auteur."
   },
   {
@@ -47,7 +47,7 @@
     "bullets": [
      "Croissance : 4,4 % puis 6,3 %, avec les deux sources",
      "Inflation stable autour de 2 % depuis 1998",
-     "Déficit au-dessus du seuil 7 années sur 10",
+     "Déficit sous 3 % du PIB à l'échéance de 2019",
      "Inflation du Bénin liée à celle des partenaires"
     ]
    },
@@ -108,12 +108,13 @@
   },
   {
    "type": "image",
-   "title": "Depuis 2015, le déficit respecte le seuil de 3 % du PIB 3 années sur 10",
+   "title": "Le déficit est passé sous 3 % du PIB en 2018 et 2019, l'échéance de la phase de convergence",
    "image": "D:\\Projets\\10_Portfolio\\etudes_de_cas\\benin-macro-diagnostic-uemoa\\figures\\04_solde_budgetaire_seuil.png",
    "ratio": 0.5813,
    "heading": "Critère clé du Pacte",
    "bullets": [
-    "2024 : 3,1 % du PIB, soit 0,1 point de trop",
+    "Règles suspendues depuis avril 2020",
+    "2024 : 3,1 % du PIB (définition du FMI)",
     "Dette : 40 % du PIB en 2019, 60 % en 2024",
     "Inflation et dette restent sous les seuils"
    ],
@@ -186,11 +187,11 @@
    "title": "Quatre recommandations",
    "bullets": [
     {
-     "text": "Direction du budget : suivre le déficit chaque trimestre.",
+     "text": "Direction du budget : suivre le déficit et la dette chaque trimestre, les règles devant s'appliquer de nouveau.",
      "bold": true
     },
     {
-     "text": "C'est le critère clé, manqué 7 années sur 10 depuis 2015. La dette a pris 20 points de PIB en cinq ans ; il reste 9,5 points avant le seuil de 70 %.",
+     "text": "Le déficit n'est passé sous 3 % qu'en 2018. La dette a pris 20 points de PIB en cinq ans ; il reste 9,5 points avant le seuil de 70 %.",
      "p": true
     },
     {
