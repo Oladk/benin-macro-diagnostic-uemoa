@@ -8,15 +8,15 @@ ROOT = Path(__file__).resolve().parents[1]
 mc_txt = ", ".join(str(a) for a in b.annees_mc)
 en = lambda x, d=1: fr(x, d).replace(",", ".")
 
-txt = f"""# Depuis 2017, la croissance du Bénin tourne autour de {fr(b.g_apres)} % par an, mais la dette a augmenté plus vite que le PIB
+txt = f"""# Depuis 2017, la croissance du Bénin tourne autour de {fr(b.g_apres)} % par an, mais la dette a augmenté plus vite que le PIB nominal
 
-**Données réelles et publiques :** FMI (Perspectives de l'économie mondiale) et Banque mondiale (WDI), huit pays de l'UEMOA et le Nigeria, observé de 1990 à 2024. Lecteur : une équipe d'économistes (cas fictif). Étude indépendante, sans lien avec une administration réelle.
+**Données réelles et publiques :** FMI (Perspectives de l'économie mondiale) et Banque mondiale (WDI), huit pays de l'UEMOA et le Nigeria, observé de 1990 à 2024 (depuis 1980 pour l'inflation). Lecteur : une équipe d'économistes (cas fictif). Étude indépendante, sans lien avec une administration réelle.
 
 **La question.** La croissance du Bénin a-t-elle changé de rythme ? Où en est le pays par rapport à sa tendance ? Respecte-t-il les critères de convergence de l'UEMOA, et qu'est-ce qui fait bouger son inflation ?
 
 **Ce que montrent les chiffres.**
 - Croissance : {fr(b.g_avant)} % par an de 1990 à 2016, {fr(b.g_apres)} % de 2017 à 2024, avec le FMI comme avec la Banque mondiale. C'est probable sans être certain : le test à date inconnue donne p = {fr(b.supf90, 2)}. Le début est incertain, entre {b.date_bas} et {b.date_haut} selon le calcul : la croissance atteignait déjà {fr(b.g1214)} % en 2012-2014, avant de tomber à {fr(b.g1516)} % en 2015-2016. La rupture « de 1989 » que donne la seule série du FMI est un artefact : les deux sources se contredisent avant 1990.
-- Dette : dans les données du FMI, elle passe de {fr(b.dette19, 0)} % à {fr(b.dette24, 0)} % du PIB entre 2019 et 2024. Ces chiffres utilisent l'ancien PIB. En juin 2026, le Bénin a revu la mesure de son PIB (+25,2 % pour 2023). Avec le nouveau PIB, notre calcul donne {fr(b.d19, 0)} % puis {fr(b.d24, 0)} %. La hausse reste forte : environ {fr(b.d24 - b.d19, 0)} points.
+- Dette : dans les données du FMI, elle passe de {fr(b.dette19, 0)} % à {fr(b.dette24, 0)} % du PIB entre 2019 et 2024. Ces chiffres utilisent l'ancien PIB. En juin 2026, le Bénin a revu la mesure de son PIB (+25,2 % pour 2023 par rapport à l'ancien chiffre officiel, +17 % par rapport au PIB qu'utilise le FMI). Avec le nouveau PIB, notre calcul donne {fr(b.d19, 0)} % puis {fr(b.d24, 0)} %. La hausse reste forte : environ {fr(b.d24 - b.d19, 0)} points.
 - Déficit : il dépasse 3 % du PIB de 2015 à 2017, revient à 3 % en 2018, puis à {fr(-b.b19.solde)} % en 2019, l'année visée par le Pacte de convergence. Celui de 2024 est de {fr(-b.b24.solde)} % de l'ancien PIB, soit environ {fr(b.def24n)} % du nouveau. Les règles de l'UEMOA sont suspendues depuis avril 2020 : nous ne disons donc pas si le pays est en faute. Un nouveau pacte a été signé le 22 octobre 2026 par le président de la Conférence des chefs d'État. D'autres signatures étaient attendues.
 - Union : de 2015 à 2019, elle n'a réuni les conditions du Pacte qu'en 2019, de justesse (4 États et {fr(b.part_mc)} % du PIB). Le Conseil des ministres de l'UEMOA indique une deuxième fois en 2025, hors de notre période.
 - Écart de production : en s'arrêtant à chaque date, mais avec les données corrigées d'aujourd'hui, le filtre HP donne le mauvais signe dans {b.mauvais_signe} % des années ; la révision moyenne est de {fr(b.rev)} point de PIB. L'écart de 2024 est le moins sûr de la série.
@@ -37,7 +37,7 @@ txt = f"""# Depuis 2017, la croissance du Bénin tourne autour de {fr(b.g_apres)
 - **Stationnaire.** Une série dont la moyenne ne dérive pas dans le temps. Le niveau du PIB dérive ; le taux de croissance, non.
 - **Rupture.** Un changement de niveau moyen à une date donnée.
 - **Écart de production.** La différence entre le PIB réel et sa tendance. Positif : l'économie tourne au-dessus de sa tendance.
-- **p-value.** La probabilité d'un résultat au moins aussi marqué si rien n'avait changé. Plus elle est petite, plus on doute que rien n'ait changé. Ici, p = {fr(b.supf90, 2)} veut dire : rupture vraie à 10 %, pas à 5 %.
+- **p-value.** La probabilité d'un résultat au moins aussi marqué si rien n'avait changé. Plus elle est petite, plus on doute que rien n'ait changé. Ici, p = {fr(b.supf90, 2)} veut dire : on rejette « rien n'a changé » au seuil de 10 %, pas à celui de 5 %.
 - **Masse critique.** Au moins 4 États de l'UEMOA qui respectent les trois critères et pèsent 65 % du PIB de l'Union.
 
 ## 1. Le contexte
@@ -148,7 +148,7 @@ Dans le classeur Excel, la feuille « Données brutes » (valeurs telles que pub
 
 ## Description GitHub proposée
 
-La croissance du Bénin s'est probablement accélérée depuis 2017, mais la dette a augmenté plus vite que le PIB. Diagnostic statistique en R, données FMI et Banque mondiale.
+La croissance du Bénin s'est probablement accélérée depuis 2017, mais la dette a augmenté plus vite que le PIB nominal. Diagnostic statistique en R, données FMI et Banque mondiale.
 
 Topics : `data-analysis`, `r`, `statistics`, `time-series`, `econometrics`, `case-study`, `benin`, `uemoa`.
 

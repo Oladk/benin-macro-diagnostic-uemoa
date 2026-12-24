@@ -25,7 +25,7 @@ Produit par `scripts/check_results.py`. Les chiffres clés sont recalculés en P
 | Excel : lignes de la feuille brute = série longue source | 6198 | 6198 | OK |
 | Excel : formules vivantes dans « Bénin, marges » | au moins 80 | 80 | OK |
 | Note : une seule page | 1 | 1 | OK |
-| Rapport : présent, plus de 10 pages | > 10 | 15 | OK |
+| Rapport : présent, plus de 10 pages | > 10 | 16 | OK |
 | Figures : huit fichiers | 8 | 8 | OK |
 | Aucun tiret long dans le code, les tableaux et les textes | 0 fichier | 0 fichier(s) [] | OK |
 | Aucun adresse e-mail dans le code, les tableaux et les textes | 0 fichier | 0 fichier(s) [] | OK |

@@ -103,10 +103,11 @@ sauve(g7, "07_synchronisation_cycles.png", h = 4.2)
 wi <- p |> filter(annee >= 1998, annee <= 2024, pays %in% PAYS_UEMOA) |> group_by(annee) |>
   summarise(partenaires = mean(inflation_weo[pays != "BEN"], na.rm = TRUE), benin = inflation_weo[pays == "BEN"], .groups = "drop")
 rr <- read.csv(file.path(TAB, "08_inflation_benin_regression.csv")); coef_p <- rr$coefficient[rr$modele == rr$modele[1] & grepl("partenaires", rr$variable)]
+pente <- coef(lm(benin ~ partenaires, wi))[2]   # pente de la droite tracée, sans le Nigeria
 g8 <- ggplot(wi, aes(partenaires, benin)) + geom_smooth(method = "lm", se = TRUE, colour = BLEU, fill = CLAIR, linewidth = 0.9) +
   geom_point(colour = BLEU, size = 2) + geom_text(aes(label = ifelse(annee %in% c(2008, 2022, 2023, 1998), annee, "")), vjust = -0.9, size = 3, colour = "#444444") +
-  labs(title = paste0("Quand l'inflation monte de 1 point chez les partenaires, elle monte d'environ ", dec(coef_p), " point au Bénin"),
+  labs(title = paste0("Quand l'inflation monte de 1 point chez les partenaires, elle monte d'environ ", dec(pente), " point au Bénin"),
        subtitle = "Inflation annuelle du Bénin et moyenne des sept autres pays de l'UEMOA, 1998-2024. Droite estimée avec son intervalle à 95 %.",
-       x = "Inflation moyenne des partenaires (%)", y = "Inflation du Bénin (%)", caption = paste(SRC, "Le Nigeria n'apparaît pas comme un facteur de hausse (voir le rapport).")) + theme_etude
+       x = "Inflation moyenne des partenaires (%)", y = "Inflation du Bénin (%)", caption = paste(SRC, paste0("En tenant compte du Nigeria : ", dec(coef_p), " point (voir le rapport)."))) + theme_etude
 sauve(g8, "08_inflation_partenaires.png")
 cat("Figures écrites.\n")

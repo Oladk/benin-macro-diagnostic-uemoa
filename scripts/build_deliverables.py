@@ -25,7 +25,8 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts" / "support"))
-from livrables import EDGE, build_deck, build_memo  # noqa: E402
+from livrables import EDGE, build_deck  # noqa: E402
+from note_simple import build_note, image  # noqa: E402
 
 T, FIG, OUT = ROOT / "tables", ROOT / "figures", ROOT / "livrables"
 OUT.mkdir(exist_ok=True)
@@ -111,7 +112,8 @@ d19, d24 = dt.dette_nouveau_pib[2019], dt.dette_nouveau_pib[2024]
 marge24, def24n = 70 - d24, -dt.solde_nouveau_pib[2024]
 eff_def, eff_pib, reste = dt.effet_deficit.sum(), -dt.effet_croissance_du_pib.sum(), dt.non_explique.sum()
 inc = rd("02g_incertitude_date_rupture.csv").valeur
-date_bas, date_haut, p_sans20, g1214, g1516 = int(inc[0]), int(inc[2]), inc[5], inc[6], inc[7]
+# Première année du nouveau rythme : l'année qui suit la dernière année avant la rupture
+date_bas, date_haut, p_sans20, g1214, g1516 = int(inc[0]) + 1, int(inc[2]) + 1, inc[5], inc[6], inc[7]
 # Relecture du 23/12 : 2015 à 2019 est la phase de convergence du pacte de 2015 (échéance fixée à 2019) ;
 # les règles sont suspendues depuis avril 2020 (Covid-19). Les déficits de 2020 à 2024 ne sont pas des manquements.
 n_regle_dep = int((bm[(bm.annee >= 2015) & (bm.annee <= 2019)].solde < -3).sum())
@@ -204,7 +206,7 @@ def to_pdf(html, pdf_path, work_name):
 SUSP = "depuis avril 2020"
 TITRE = "Croissance et inflation du Bénin : diagnostic statistique et critères de convergence de l'UEMOA"
 BREF = (f"Depuis 2017, la croissance du Bénin tourne autour de {fr(g_apres)} % par an, contre {fr(g_avant)} % de 1990 à 2016. "
-        f"C'est probable, sans être certain (p = {fr(supf90, 2)}). La dette, elle, a augmenté plus vite que le PIB : de {fr(dette19, 0)} % à {fr(dette24, 0)} % entre 2019 et 2024 "
+        f"C'est probable, sans être certain (p = {fr(supf90, 2)}). La dette, elle, a augmenté plus vite que le PIB nominal (aux prix du moment) : de {fr(dette19, 0)} % à {fr(dette24, 0)} % entre 2019 et 2024 "
         f"avec l'ancien PIB, de {fr(d19, 0)} % à {fr(d24, 0)} % avec le PIB revu en 2026 (notre calcul). Les règles de l'UEMOA sont suspendues {SUSP}.")
 
 CONSTATS = [
@@ -213,7 +215,7 @@ CONSTATS = [
      f"La croissance atteignait déjà {fr(g1214)} % en 2012-2014, avant de tomber à {fr(g1516)} % en 2015-2016."),
     ("Une hausse de la dette que les déficits n'expliquent pas entièrement.",
      f"De 2019 à 2024 (ancien PIB), les déficits ajoutent {fr(eff_def)} points et la croissance du PIB en retire {fr(eff_pib)}. "
-     f"Il reste {fr(reste)} points non expliqués, dont {fr(dt.non_explique[2021])} en 2021. Le déficit de 2024 est de {fr(-b24.solde)} % de l'ancien PIB, environ {fr(def24n)} % du nouveau."),
+     f"Il reste {fr(reste)} points non expliqués, dont {fr(dt.non_explique[2021])} en 2021, année où le FMI compte de gros prêts de l'État à des entreprises publiques. Le déficit de 2024 est de {fr(-b24.solde)} % de l'ancien PIB, environ {fr(def24n)} % du nouveau."),
     ("L'Union n'a réuni les conditions du Pacte qu'en 2019.",
      f"Il faut 4 États aux trois critères, pesant 65 % du PIB. De 2015 à 2019, ce n'est vrai qu'en 2019, de justesse ({fr(part_mc)} %). "
      f"Le Conseil des ministres de l'UEMOA indique une deuxième fois en 2025, hors de notre période."),
@@ -232,7 +234,7 @@ RECO = [
      f"Un point de plus chez les partenaires va avec environ {fr(rA.coefficient)} point de plus au Bénin."),
 ]
 BASE = ("Données annuelles publiques : FMI (Perspectives de l'économie mondiale) et Banque mondiale (WDI), huit pays de l'UEMOA et le Nigeria. "
-        "Observé jusqu'en 2024. Analyse principale de 1990 à 2024 : avant 1990, les deux sources donnent des croissances très différentes. "
+        "Observé jusqu'en 2024. Croissance étudiée de 1990 à 2024 : avant 1990, les deux sources se contredisent. Inflation étudiée depuis 1980 : les deux sources s'accordent. "
         "Environ 35 années par pays : les résultats sont des indications, pas des preuves. "
         "Un nouveau pacte a été signé le 22 octobre 2026 par le président de la Conférence des chefs d'État ; son texte n'a pas été lu. "
         "Étude indépendante, sans lien avec une administration réelle.")
@@ -252,10 +254,10 @@ def rapport():
                       r.moyennes_par_regime.replace(".", ","), pv(r.supF_pvalue)] for r in rob.itertuples()], num_cols=(1, 2, 5))
     tab_rup = table(["Série", "Test", "F", "p", "Conclusion"],
                     [[r.serie, r.rupture_testee, fr(r.statistique_F, 2), pv(r.pvalue), r.conclusion] for r in rup.itertuples()], num_cols=(2, 3))
-    av, ap = t1[t1.periode == "2005-2014"], t1[t1.periode == "2015-2024"]
-    tab_pays = table(["Pays", "2005-2014 : trois critères (%)", "2015-2024 : inflation (%)", "déficit (%)", "dette (%)", "trois critères (%)"],
-                     [[a.pays, int(a.trois_criteres_pct), int(b.inflation_ok_pct), int(b.solde_ok_pct), int(b.dette_ok_pct), int(b.trois_criteres_pct)]
-                      for a, b in zip(av.itertuples(), ap.itertuples())], num_cols=(1, 2, 3, 4, 5))
+    ap = t1[t1.periode == "2015-2019"]
+    tab_pays = table(["Pays, de 2015 à 2019", "Inflation (années sur 5)", "Déficit (années sur 5)", "Dette (années sur 5)", "Trois critères (années sur 5)"],
+                     [[b.pays] + [round(v / 20) for v in (b.inflation_ok_pct, b.solde_ok_pct, b.dette_ok_pct, b.trois_criteres_pct)]
+                      for b in ap.itertuples()], num_cols=(1, 2, 3, 4))
     tab_sit = table(["Année", "Statut", "Croissance (%)", "Inflation (%)", "Solde (% PIB)", "Dette (% PIB)", "Compte courant (% PIB)"],
                     [[int(r.annee), r.statut, fr(r.croissance), fr(r.inflation), fr(r.solde_budgetaire), fr(r.dette), fr(r.compte_courant)] for r in sit.itertuples()], num_cols=(2, 3, 4, 5, 6))
     tab_dette = table(["Année", "Dette, ancien PIB", "Dette, nouveau PIB", "Déficit, ancien PIB", "Déficit, nouveau PIB", "Ajouté par le déficit", "Effet de la croissance du PIB", "Non expliqué"],
@@ -292,7 +294,7 @@ def rapport():
 <h3>Les sources</h3>
 <p>Deux sources publiques et gratuites : la base DataMapper du FMI (édition des <i>Perspectives de l'économie mondiale</i>), qui est la série principale, et les indicateurs de développement de la Banque mondiale (WDI), qui servent de contrôle. Les huit pays de l'UEMOA sont suivis, plus le Nigeria, grand voisin du Bénin. Les fichiers bruts sont dans <code>data/raw/</code>, jamais modifiés, avec leur empreinte SHA-256 dans <code>MANIFEST.csv</code>.</p>
 <p>Les données sont observées jusqu'en 2024. L'année 2025 est une estimation du FMI, et 2026 et les suivantes sont des projections : elles sont montrées, mais elles ne servent à aucun calcul.</p>
-<p><b>Un PIB mesuré autrement depuis 2026.</b> En juin 2026, le Bénin a revu la mesure de son PIB : +25,2 % pour l'année 2023, selon l'institut national de statistique cité par la presse. La Banque mondiale publie déjà ce nouveau PIB. Les ratios du FMI utilisés ici (dette, déficit, compte courant) sont encore calculés avec l'ancien. On donne donc les deux lectures pour la dette et le déficit de 2024. La croissance, elle, change peu : la série actuelle de la Banque mondiale donne presque les mêmes moyennes.</p>
+<p><b>Un PIB mesuré autrement depuis 2026.</b> En juin 2026, le Bénin a revu la mesure de son PIB : +25,2 % pour l'année 2023, selon l'institut national de statistique cité par la presse. La Banque mondiale publie déjà ce nouveau PIB : 14 020 milliards de FCFA pour 2023. L'ancien chiffre officiel était d'environ 11 200 milliards, d'où les +25,2 %. Mais le FMI utilisait déjà un PIB plus élevé, 11 938 milliards. Par rapport au FMI, la hausse n'est donc que de 17 % : c'est ce rapport (1,17 pour 2023) qui sert à convertir les ratios. Les ratios du FMI utilisés ici (dette, déficit, compte courant) sont encore calculés avec l'ancien. On donne donc les deux lectures pour la dette et le déficit de 2024. La croissance, elle, change peu : la série actuelle de la Banque mondiale donne presque les mêmes moyennes.</p>
 <p><b>Le déficit du Bénin de 2021 à 2024.</b> Le FMI a refait ces comptes pour y inclure 22 prêts extérieurs passés à des entreprises publiques. On utilise son solde global, dons et prêts nets compris, qui suit la définition de l'UEMOA. Cette vérification n'a pas été faite pour les sept autres pays.</p>
 <h3>Une vérification qui change l'analyse</h3>
 <p>Pour l'inflation, les deux sources s'accordent : l'écart moyen est de {fr(ctrl.loc['inflation'].ecart_absolu_moyen, 2)} point sur {int(ctrl.loc['inflation'].annees_comparees)} ans. Pour la croissance, elles s'accordent depuis 1990 (corrélation de 0,996) mais pas avant : sur 1980-1989, elles diffèrent de plus de 1 point dans {int((ecart80.ecart_points.abs() > 1).sum())} années sur 10, et jusqu'à {fr(ecart80.ecart_points.abs().max())} points.</p>
@@ -321,8 +323,8 @@ def rapport():
 
 <h3>3.2 La croissance s'est accélérée depuis 2017, avec un doute raisonnable</h3>
 {fig('01_croissance_regimes.png', 'Figure 1. Croissance du PIB réel du Bénin, 1990-2024, et moyennes par régime.')}
-<p>Le critère BIC retient une seule rupture, après {g_coupure}. La moyenne passe de {fr(g_avant)} % à {fr(g_apres)} %. Cette rupture ressort avec la série du FMI comme avec celle de la Banque mondiale (tableau ci-dessous). Mais le test supF la confirme seulement à 10 % (p = {fr(supf90, 2)}), et le test de Chow pour 2020 (le Covid) ne montre pas de rupture à 5 % (p = {fr(chow20, 2)}). Le test CUSUM ne détecte pas d'instabilité (p = {fr(cusum_g, 2)}). Avec deux ruptures autorisées, le calcul sépare 1990-2002 ({fr(g2.moyenne[0])} %) et 2003-2016 ({fr(g2.moyenne[1])} %), mais le BIC préfère une seule rupture. Ce choix est lui-même serré : le BIC vaut {fr(inc[4])} avec une rupture et {fr(inc[3])} sans.</p>
-<p><b>Le début de l'accélération est incertain.</b> L'intervalle à 95 % sur la dernière année avant la rupture va de {date_bas} à {date_haut}, donc au-delà de nos données. La croissance atteignait déjà {fr(g1214)} % en 2012-2014, avant de tomber à {fr(g1516)} % en 2015-2016. Sans l'année 2020, le test devient plus net (p = {fr(p_sans20, 2)}).</p>
+<p>Le critère BIC retient une seule rupture, après {g_coupure}. La moyenne passe de {fr(g_avant)} % à {fr(g_apres)} %. Cette rupture ressort avec la série du FMI comme avec celle de la Banque mondiale (tableau ci-dessous). Mais le test supF rejette l'absence de rupture au seuil de 10 %, pas à celui de 5 % (p = {fr(supf90, 2)}), et le test de Chow pour 2020 (le Covid) ne montre pas de rupture à 5 % (p = {fr(chow20, 2)}). Le test CUSUM ne détecte pas d'instabilité (p = {fr(cusum_g, 2)}). Avec deux ruptures autorisées, le calcul sépare 1990-2002 ({fr(g2.moyenne[0])} %) et 2003-2016 ({fr(g2.moyenne[1])} %), mais le BIC préfère une seule rupture. Ce choix est lui-même serré : le BIC vaut {fr(inc[4])} avec une rupture et {fr(inc[3])} sans.</p>
+<p><b>Le début de l'accélération est incertain.</b> L'intervalle à 95 % sur la première année du nouveau rythme va de {date_bas} à {date_haut}, donc au-delà de nos données. La croissance atteignait déjà {fr(g1214)} % en 2012-2014, avant de tomber à {fr(g1516)} % en 2015-2016. Sans l'année 2020, le test devient plus net (p = {fr(p_sans20, 2)}).</p>
 {tab_rob}
 <p><b>Ce qu'il faut en retenir.</b> Une accélération depuis 2017 est probable. On ne peut pas la déclarer certaine avec 8 années de recul. La rupture « de 1989 » trouvée avec les seules données du FMI est, elle, à écarter (voir le point 1).</p>
 <p><b>L'inflation.</b> Aucune rupture de moyenne n'est retenue par le BIC sur 1980-2024 (supF : p = {fr(supf_infl, 2)}), parce que l'épisode de 1992-1997 est fort mais court. Avec trois régimes imposés, on le voit bien : {fr(infl3.moyenne[1])} % de 1992 à 1997, période qui encadre la dévaluation du franc CFA de 1994, contre {fr(infl3.moyenne[0])} % avant et {fr(infl3.moyenne[2])} % depuis 1998.</p>
@@ -340,12 +342,13 @@ def rapport():
 <p>Le Pacte de 2015 fixait trois critères de premier rang, avec une phase de convergence de 2015 à 2019. Le Bénin respecte l'inflation et la dette chaque année de cette phase. Son déficit dépasse 3 % du PIB en 2015, 2016 et 2017, revient à 3 % en 2018, puis à {fr(-b19.solde)} % en 2019, l'année visée. Dépasser 3 % avant 2019 n'était donc pas, à lui seul, un manquement.</p>
 <p>Les règles sont suspendues depuis le 27 avril 2020 (Covid-19). Un nouveau pacte a été signé le 22 octobre 2026 par le président de la Conférence des chefs d'État. D'autres signatures étaient attendues. Les règles étant suspendues, nous ne disons pas si le pays est en faute depuis 2020.</p>
 <p><b>Le déficit depuis 2021.</b> En 2021, le FMI donne 2,5 % sans les prêts de l'État aux entreprises publiques, et {fr(-dt.solde_ancien_pib[2021])} % avec eux. C'est le second chiffre qui suit la définition de l'UEMOA. Viennent ensuite {fr(-dt.solde_ancien_pib[2022])} % en 2022, {fr(-dt.solde_ancien_pib[2023])} % en 2023 et {fr(-b24.solde)} % en 2024. Ce dernier chiffre est calculé avec l'ancien PIB ; avec le nouveau, il est d'environ {fr(def24n)} % (notre calcul).</p>
-<h3>La dette a augmenté plus vite que le PIB</h3>
-<p>Dans les données du FMI, la dette passe de {fr(dette19, 0)} % à {fr(dette24, 0)} % du PIB entre 2019 et 2024. Ces chiffres utilisent l'ancien PIB. Avec le nouveau PIB, notre calcul donne {fr(d19, 0)} % puis {fr(d24, 0)} %. La hausse reste forte : environ {fr(d24 - d19, 0)} points. La dette de 2024 est à environ {fr(marge24, 0)} points sous le seuil de 70 %, et cette marge vient en partie d'un changement de mesure.</p>
+<h3>La dette a augmenté plus vite que le PIB nominal</h3>
+<p>Dans les données du FMI, la dette passe de {fr(dette19, 0)} % à {fr(dette24, 0)} % du PIB entre 2019 et 2024. Ces chiffres utilisent l'ancien PIB. Avec le nouveau PIB, notre calcul donne {fr(d19, 0)} % puis {fr(d24, 0)} %. La hausse reste forte : environ {fr(d24 - d19, 0)} points. La dette de 2024 est à environ {fr(marge24, 0)} points sous le seuil de 70 %, et cette marge vient en partie d'un changement de mesure. Pour 2023, notre calcul donne {fr(dt.dette_nouveau_pib[2023])} %, alors que la presse, qui cite l'institut national de statistique, donne 46,4 %. L'écart vient probablement des prêts aux entreprises publiques, que le FMI compte dans la dette ; nous n'avons pas pu le vérifier.</p>
 {tab_dette}
 <p class="small">Dette et déficit en % du PIB. Les trois dernières colonnes sont en points d'ancien PIB. Sources : FMI, Banque mondiale ; calculs de l'auteur.</p>
 <p>De 2019 à 2024, les déficits ajoutent {fr(eff_def)} points et la croissance du PIB en retire {fr(eff_pib)}. Il reste {fr(reste)} points que ces deux causes n'expliquent pas, dont {fr(dt.non_explique[2021])} en 2021. Une partie peut venir de la mesure : le FMI signale des prêts remis dans la dette de l'État et des oublis corrigés pour 2021 à 2024. L'étude ne permet pas de faire le partage.</p>
 {tab_pays}
+<p class="small">Nombre d'années où chaque seuil est tenu pendant la phase de convergence. Avant 2015, d'autres critères s'appliquaient ; depuis 2020, les règles sont suspendues.</p>
 {fig('05_masse_critique.png', "Figure 5. Nombre d'États de l'UEMOA qui respectent les trois critères à la fois.")}
 <p>Le Pacte parle de « masse critique » : au moins 4 États qui respectent les trois critères et pèsent 65 % du PIB. Pendant la phase de convergence (2015 à 2019), l'Union n'a réuni ces conditions qu'en 2019, de justesse : 4 États et {fr(part_mc)} % du PIB. Le Conseil des ministres de l'UEMOA indique qu'elles l'ont été une deuxième fois en 2025, hors de notre période. Depuis 2020, au plus {max_depuis_2020} État sur 8 passe les trois seuils, mais les règles sont suspendues. Trois précautions : (1) les poids sont les PIB en dollars courants du FMI, en ancienne base ; (2) les critères de second rang (masse salariale, pression fiscale) ne sont pas testés ; (3) avant 2015, d'autres critères s'appliquaient.</p>
 
@@ -359,9 +362,9 @@ def rapport():
     s5 = f"""
 <h3>3.6 Ce qui fait bouger l'inflation du Bénin</h3>
 {fig('08_inflation_partenaires.png', 'Figure 8. Inflation du Bénin et inflation moyenne des sept autres pays, 1998-2024.')}
-<p>L'inflation du Bénin suit celle de ses partenaires : un point de plus chez eux va avec {fr(rA.coefficient)} point de plus au Bénin (intervalle à 95 % : {fr(rA.ic95_bas, 2)} à {fr(rA.ic95_haut, 2)}). La régression robuste aux valeurs extrêmes donne {fr(rob_reg.coefficient[1], 2)}. Les tests sur les résidus ne montrent pas de problème (autocorrélation : p = {fr(diag.pvalue[0], 2)} ; normalité : p = {fr(diag.pvalue[3], 2)}).</p>
+<p>L'inflation du Bénin suit celle de ses partenaires : à inflation nigériane égale, un point de plus chez eux va avec {fr(rA.coefficient)} point de plus au Bénin (intervalle à 95 % : {fr(rA.ic95_bas, 2)} à {fr(rA.ic95_haut, 2)}). La régression robuste aux valeurs extrêmes donne {fr(rob_reg.coefficient[1], 2)}. Les tests sur les résidus ne montrent pas de problème (autocorrélation : p = {fr(diag.pvalue[0], 2)} ; normalité : p = {fr(diag.pvalue[3], 2)}).</p>
 <p>Le Nigeria ne ressort pas comme un facteur de hausse. Son coefficient est négatif ({fr(rN.coefficient, 3)} ; p = {pv(rN.pvalue)} ; intervalle {fr(rN.ic95_bas, 2)} à {fr(rN.ic95_haut, 2)}), mais il n'est pas stable : dans le modèle B, avec le Nigeria de l'année précédente en plus, ni l'un ni l'autre n'est significatif (p = {fr(rNB.pvalue, 2)} et {fr(rNBl.pvalue, 2)}), et avec la régression robuste l'effet est à la limite ({fr(rob_reg.coefficient[2], 3)}). Le test de Granger ne montre aucun lien (p = {fr(gra.pvalue[0], 2)}). Une hypothèse possible est qu'une baisse du naira rend les produits nigérians moins chers en francs CFA, mais l'étude n'a pas de données de change pour la vérifier. Il ne faut pas lire ce coefficient comme un effet causal.</p>
-<p>Un point reste à expliquer : en 2022, l'inflation du Bénin ({fr(infl_ben22)} %) est restée très en dessous de celle de ses partenaires ({fr(infl_part22)} %). C'est l'année la plus éloignée de la droite de la figure 8. Des données mensuelles de prix par produit permettraient d'en trouver la cause.</p>
+<p>Un point reste à expliquer : en 2022, l'inflation du Bénin ({fr(infl_ben22)} %) est restée très en dessous de celle de ses partenaires ({fr(infl_part22)} %). C'est l'année la plus éloignée de la droite de la figure 8 (cette droite ne tient pas compte du Nigeria : sa pente est de 0,6). Des données mensuelles de prix par produit permettraient d'en trouver la cause.</p>
 {tab_reg}
 <p class="small">Erreurs types de Newey-West. Modèle A : même année. Modèle B : avec le Nigeria de l'année précédente. Modèle C : comme A, de 2005 à 2024.</p>"""
 
@@ -402,7 +405,8 @@ def rapport():
 <li>FMI, Perspectives de l'économie mondiale, base DataMapper (indicateurs NGDP_RPCH, PCPIPCH, GGXCNL_NGDP, GGXWDG_NGDP, BCA_NGDPD, NGDPD).</li>
 <li>Banque mondiale, indicateurs de développement dans le monde (NY.GDP.MKTP.KD.ZG, FP.CPI.TOTL.ZG et autres).</li>
 <li>FMI, rapport 2026 sur le Bénin (tableaux 1 et 3, paragraphes 4, 13 et 21) : solde global, prêts nets et dette révisée.</li>
-<li>BCEAO, communiqué du Conseil des ministres de l'Union du 3 juillet 2026 : conditions de convergence réunies en 2019 et 2025.</li>
+<li>BCEAO, communiqué du Conseil des ministres de l'Union du 3 juillet 2026 : conditions de convergence réunies en 2019 et 2025. Décision du 27 avril 2020 : suspension du Pacte.</li>
+<li>Presse, juin 2026, citant l'institut national de statistique : PIB de 2023 relevé de 25,2 %, dette de 46,4 % du nouveau PIB.</li>
 <li>UEMOA, Acte additionnel n° 01/2015/CCEG/UEMOA instituant un pacte de convergence, de stabilité, de croissance et de solidarité.</li>
 <li>Hamilton, J. (2018), « Why you should never use the Hodrick-Prescott filter », <i>Review of Economics and Statistics</i>. Bai, J. et Perron, P. (2003), « Computation and analysis of multiple structural change models », <i>Journal of Applied Econometrics</i>.</li>
 </ul></div>"""
@@ -411,12 +415,63 @@ def rapport():
 
 
 # ------------------------------------------------------------------ note d'une page
+def graphique_dette():
+    """Dette du Bénin selon l'ancien et le nouveau PIB, 2019-2024."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    f, ax = plt.subplots(figsize=(7.4, 1.95))
+    for col, coul, nom, haut in (("dette_ancien_pib", "#1F4E79", "ancien PIB", 2.6), ("dette_nouveau_pib", "#9DB4D3", "PIB recalculé", -5.6)):
+        ax.plot(dt.index, dt[col], color=coul, linewidth=2.4, marker="o", markersize=4)
+        for a, dy in ((2019, haut), (2024, haut)):
+            ax.text(a, dt[col][a] + dy, f"{fr(dt[col][a], 0)} %", ha="center", fontsize=10, fontweight="bold", color=coul if col == "dette_ancien_pib" else "#5F7FA8")
+        ax.text(2024.15, dt[col][2024], nom, va="center", fontsize=10, color=coul if col == "dette_ancien_pib" else "#5F7FA8")
+    ax.plot([2018.7, 2024.1], [70, 70], color="#888888", linewidth=1, linestyle="--")
+    ax.text(2024.15, 70, "plafond : 70 %", va="center", fontsize=10, color="#555555")
+    ax.set(xlim=(2018.7, 2025.4), ylim=(25, 74), xticks=list(dt.index), yticks=[])
+    ax.tick_params(length=0, labelsize=10)
+    for c in ("top", "right", "left"):
+        ax.spines[c].set_visible(False)
+    f.tight_layout(pad=0.3)
+    return image(f)
+
+
 def note():
-    build_memo(OUT / "Note_diagnostic_macro_Benin_UEMOA.pdf", title="Note de diagnostic macroéconomique", topic="Bénin, 1990-2024", date=DATE,
-               to=nb(TO), sender=AUTHOR, subject=nb("Où en sont la croissance, l'inflation et les critères de l'UEMOA ?"),
-               bottom_line=nb(BREF), findings=nb(CONSTATS), chart=png_b64("04_solde_budgetaire_seuil.png"),
-               chart_caption=nb(f"Solde budgétaire du Bénin, % du PIB. Vert : seuil de {MOINS}3 % respecté. Rouge : dépassé. Gris : hors phase de convergence. Source : FMI."),
-               recommendations=nb(RECO), base_and_limits=nb(BASE))
+    """Écrite pour quelqu'un qui découvre l'étude : pas de terme technique sans explication."""
+    build_note(
+        OUT / "Note_diagnostic_macro_Benin_UEMOA.pdf",
+        titre=nb("Bénin : la croissance est plus forte depuis 2017, mais la dette monte plus vite que l'économie"),
+        qui=nb(f"Étude personnelle de {AUTHOR}, ingénieur statisticien économiste. {DATE}. J'ai réuni les chiffres de huit pays, "
+               "comparé deux sources, recalculé la dette et testé la part du hasard. Outils : R, Python, Excel."),
+        question=nb("Le Bénin partage sa monnaie, le franc CFA, avec sept autres pays : c'est l'UEMOA. Cette union fixe des règles communes : l'État ne doit pas dépenser "
+                    "beaucoup plus qu'il ne gagne (déficit d'au plus 3 % du PIB) et sa dette ne doit pas dépasser 70 % du PIB. Le PIB est la valeur de tout ce que le pays produit en un an. "
+                    "L'économie du Bénin va-t-elle mieux qu'avant, sa dette est-elle sous contrôle, et d'où viennent ses hausses de prix ?"),
+        reponse=nb(f"<b>Oui pour la croissance : {fr(g_apres)} % par an depuis 2017, contre {fr(g_avant)} % avant. Pour la dette, il faut rester attentif.</b> "
+                   f"Elle est passée de {fr(dette19, 0)} % à {fr(dette24, 0)} % du PIB en cinq ans. Elle reste sous le plafond de 70 %, mais l'écart s'est réduit de {fr(dette24 - dette19, 0)} points. "
+                   "Pour les prix, le Bénin suit surtout les autres pays de l'UEMOA."),
+        graphique_titre=nb("La dette de l'État, en % du PIB : elle monte, quelle que soit la façon de compter le PIB"),
+        graphique=graphique_dette(),
+        constats=nb([
+            ("L'accélération est probable, pas certaine.",
+             "Un tel écart peut encore arriver par hasard, même si c'est peu probable. "
+             f"La croissance avait déjà atteint {fr(g1214)} % en 2012-2014, puis elle était retombée."),
+            ("Les déficits n'expliquent pas toute la hausse de la dette.",
+             f"Une somme égale à {fr(reste, 0)} % du PIB, sur cinq ans, reste sans explication. Le plus gros morceau date de 2021, année où le FMI signale de gros prêts de l'État à des entreprises publiques."),
+            ("Les prix au Bénin bougent surtout avec ceux des autres pays de l'UEMOA.",
+             f"Quand la hausse des prix y gagne un point, elle gagne environ {fr(rA.coefficient)} point au Bénin la même année. Une hausse des prix au Nigeria voisin, elle, ne s'accompagne pas d'une hausse au Bénin."),
+        ]),
+        recommandations=nb([
+            ("Suivre ensemble la dette, le déficit et les prêts aux entreprises publiques.", "Le déficit seul ne montre pas tout."),
+            ("Ne pas annoncer trop vite un changement durable de la croissance.", "Refaire le calcul chaque année."),
+            ("Pour prévoir les prix au Bénin, regarder d'abord les pays de l'UEMOA, pas le Nigeria.",
+             "Pas comme seul repère."),
+        ]),
+        reserves=nb([
+            f"En 2026, le Bénin a recalculé son PIB : il est plus grand qu'on ne le pensait. La même dette pèse alors {fr(d24, 0)} % du PIB en 2024, au lieu de {fr(dette24, 0)} % (mon calcul, courbe claire du graphique). Elle paraît plus légère, mais elle n'a pas baissé.",
+            f"Les règles de l'UEMOA sont suspendues {SUSP} : 70 % sert ici de repère. De nouvelles règles ont été signées le 22 octobre 2026 ; leurs seuils restent à vérifier.",
+            "Environ 35 années par pays : ce sont des indications, pas des preuves.",
+        ]),
+        sources=nb("Sources : FMI et Banque mondiale. Étude indépendante, sans lien avec une administration. Rapport complet, tableaux et code : github.com/Oladk/benin-macro-diagnostic-uemoa"))
 
 
 # ------------------------------------------------------------------ support PowerPoint
@@ -428,7 +483,7 @@ def deck():
         {"type": "title", "title": nb("Croissance et inflation du Bénin : où en est-on, et que dit la statistique ?"),
          "subtitle": nb("Diagnostic statistique et critères de convergence de l'UEMOA, de 1990 à 2024"),
          "note": nb(f"Pour : {TO}. Données réelles et publiques. {DATE}.")},
-        {"type": "stats", "title": nb("Une croissance plus forte, mais la dette a augmenté plus vite que le PIB"),
+        {"type": "stats", "title": nb("Une croissance plus forte, mais la dette a augmenté plus vite que le PIB nominal"),
          "stats": nb([{"value": f"{fr(g_apres)} %", "label": f"de croissance par an depuis 2017, contre {fr(g_avant)} % de 1990 à 2016", "tone": "bleu"},
                       {"value": f"+{fr(d24 - d19, 0)} pts", "label": f"de dette de 2019 à 2024 : de {fr(d19, 0)} % à {fr(d24, 0)} % du nouveau PIB ({fr(dette19, 0)} % à {fr(dette24, 0)} % de l'ancien)", "tone": "mauvais"},
                       {"value": "1 sur 5", "label": "année de la phase 2015-2019 où l'Union réunit les conditions du Pacte : 2019", "tone": "bleu"},
@@ -440,7 +495,7 @@ def deck():
                                                                  "Déficit de 0,5 % du PIB en 2019, l'année visée", "Inflation du Bénin liée à celle des partenaires"])},
          "right": {"heading": "Non démontré", "bullets": nb(["La cause de l'accélération de 2017", "Une convergence des inflations entre pays", "Un cycle commun avec un voisin", "L'écart de production de 2024 (fin de série)"])}},
         img("01_croissance_regimes.png", f"Depuis 2017, la croissance tourne autour de {fr(g_apres)} % par an, contre {fr(g_avant)} % avant", "Ce qu'il faut retenir",
-            ["Une rupture retenue par le critère BIC, avec le FMI comme avec la Banque mondiale", f"Test supF : p = {fr(supf90, 2)}, vrai à 10 % seulement", f"Début incertain : entre {date_bas} et {date_haut}", "Avant 1990, les deux sources se contredisent : la rupture de 1989 est un artefact"], "Croissance du Bénin et moyennes par régime"),
+            ["Une rupture retenue par le critère BIC, avec le FMI comme avec la Banque mondiale", f"Test supF : p = {fr(supf90, 2)}, absence de rupture rejetée à 10 %, pas à 5 %", f"Début incertain : entre {date_bas} et {date_haut}", "Avant 1990, les deux sources se contredisent : la rupture de 1989 est un artefact"], "Croissance du Bénin et moyennes par régime"),
         img("02_cycle_hp_hamilton.png", f"Les deux filtres donnent le même signe dans {int(acc.accord_de_signe_pct)} % des années seulement", "Écart de production",
             [f"Corrélation entre les deux : {fr(acc.correlation, 2)}", f"2024 : +{fr(hp24)} % (HP) et +{fr(ham24)} % (Hamilton)", "Accord sur les grandes lignes, pas sur l'ampleur"], "Écart de production, deux filtres"),
         img("03_hp_temps_reel.png", f"Arrêté à chaque date, le filtre HP se trompe de signe dans {mauvais_signe} % des années", "Pourquoi 2024 est le moins sûr",
@@ -453,8 +508,8 @@ def deck():
             [f"{fr(sg1)} point (1998-2009), {fr(sg2)} point (2010-2024)", f"Différence non significative : p = {fr(sg_welch, 2)}", "Départ en 1998 : la Guinée-Bissau entre en 1997 avec une forte inflation"], "Dispersion de l'inflation"),
         img("07_synchronisation_cycles.png", "Le cycle du Bénin ne suit significativement celui d'aucun voisin", "Synchronisation",
             ["Huit intervalles à 95 % qui contiennent zéro", "29 années : peu de puissance", "Cohérent avec des chocs différents, non démontré"], "Corrélations des cycles"),
-        img("08_inflation_partenaires.png", f"Un point d'inflation de plus chez les partenaires, environ {fr(rA.coefficient)} point de plus au Bénin", "Et le Nigeria ?",
-            [f"Intervalle à 95 % : {fr(rA.ic95_bas, 2)} à {fr(rA.ic95_haut, 2)}", "Pas d'effet de hausse venu du Nigeria", "2022 : un cas à expliquer avec des données mensuelles"], "Inflation du Bénin et des partenaires"),
+        img("08_inflation_partenaires.png", "L'inflation du Bénin suit celle de ses partenaires de l'UEMOA", "Et le Nigeria ?",
+            [f"Un point de plus chez eux : +{fr(rA.coefficient)} point au Bénin, à inflation nigériane égale (intervalle : {fr(rA.ic95_bas, 2)} à {fr(rA.ic95_haut, 2)})", "Pas d'effet de hausse venu du Nigeria", "2022 : un cas à expliquer avec des données mensuelles"], "Inflation du Bénin et des partenaires"),
         {"type": "bullets", "title": nb("Quatre recommandations"),
          "bullets": nb(sum([[{"text": t, "bold": True}, {"text": x, "p": True}] for t, x in RECO], [])), "source": "Le détail est dans la note et le rapport."},
         {"type": "bullets", "title": nb("Limites : ce que ce diagnostic ne dit pas"),

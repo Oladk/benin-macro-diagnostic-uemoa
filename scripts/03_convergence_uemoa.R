@@ -37,6 +37,7 @@ taux <- function(d) d |> group_by(pays) |>
             trois_criteres_pct = round(100 * mean(tous_respectes, na.rm = TRUE)), .groups = "drop") |>
   mutate(pays = NOMS[pays])
 t1 <- bind_rows(taux(filter(crit, annee <= 2014)) |> mutate(periode = "2005-2014"),
+                taux(filter(crit, annee >= 2015, annee <= 2019)) |> mutate(periode = "2015-2019"),
                 taux(filter(crit, annee >= 2015)) |> mutate(periode = "2015-2024"))
 write.csv(t1, file.path(TAB, "04_respect_des_criteres_par_pays.csv"), row.names = FALSE, fileEncoding = "UTF-8")
 

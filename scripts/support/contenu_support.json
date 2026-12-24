@@ -13,7 +13,7 @@
   },
   {
    "type": "stats",
-   "title": "Une croissance plus forte, mais la dette a augmenté plus vite que le PIB",
+   "title": "Une croissance plus forte, mais la dette a augmenté plus vite que le PIB nominal",
    "stats": [
     {
      "value": "6,3 %",
@@ -69,8 +69,8 @@
    "heading": "Ce qu'il faut retenir",
    "bullets": [
     "Une rupture retenue par le critère BIC, avec le FMI comme avec la Banque mondiale",
-    "Test supF : p = 0,07, vrai à 10 % seulement",
-    "Début incertain : entre 2012 et 2026",
+    "Test supF : p = 0,07, absence de rupture rejetée à 10 %, pas à 5 %",
+    "Début incertain : entre 2013 et 2027",
     "Avant 1990, les deux sources se contredisent : la rupture de 1989 est un artefact"
    ],
    "alt": "Croissance du Bénin et moyennes par régime",
@@ -170,12 +170,12 @@
   },
   {
    "type": "image",
-   "title": "Un point d'inflation de plus chez les partenaires, environ 0,7 point de plus au Bénin",
+   "title": "L'inflation du Bénin suit celle de ses partenaires de l'UEMOA",
    "image": "D:\\Projets\\10_Portfolio\\etudes_de_cas\\benin-macro-diagnostic-uemoa\\figures\\08_inflation_partenaires.png",
    "ratio": 0.5813,
    "heading": "Et le Nigeria ?",
    "bullets": [
-    "Intervalle à 95 % : 0,25 à 1,08",
+    "Un point de plus chez eux : +0,7 point au Bénin, à inflation nigériane égale (intervalle : 0,25 à 1,08)",
     "Pas d'effet de hausse venu du Nigeria",
     "2022 : un cas à expliquer avec des données mensuelles"
    ],
