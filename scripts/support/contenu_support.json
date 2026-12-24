@@ -9,11 +9,11 @@
    "type": "title",
    "title": "Croissance et inflation du Bénin : où en est-on, et que dit la statistique ?",
    "subtitle": "Diagnostic statistique et critères de convergence de l'UEMOA, de 1990 à 2024",
-   "note": "Pour : Cellule de conjoncture d'un ministère de l'Économie (mission fictive). Données réelles et publiques. 17 décembre 2026."
+   "note": "Pour : Une équipe d'économistes (cas fictif). Données réelles et publiques. 24 décembre 2026."
   },
   {
    "type": "stats",
-   "title": "Une croissance plus forte, mais des comptes publics sous tension",
+   "title": "Une croissance plus forte, mais la dette a augmenté plus vite que le PIB",
    "stats": [
     {
      "value": "6,3 %",
@@ -21,22 +21,22 @@
      "tone": "bleu"
     },
     {
-     "value": "+20 pts",
-     "label": "de dette publique entre 2019 et 2024, de 40 % à 60 % du PIB",
+     "value": "+17 pts",
+     "label": "de dette de 2019 à 2024 : de 34 % à 51 % du nouveau PIB (40 % à 60 % de l'ancien)",
      "tone": "mauvais"
     },
     {
-     "value": "1/8",
-     "label": "États de l'UEMOA au plus respectent les trois critères depuis 2020",
-     "tone": "mauvais"
+     "value": "1 sur 5",
+     "label": "année de la phase 2015-2019 où l'Union réunit les conditions du Pacte : 2019",
+     "tone": "bleu"
     },
     {
      "value": "28 %",
-     "label": "des années où le filtre HP, calculé en direct, se trompe de signe",
+     "label": "des années où le filtre HP, arrêté à cette date, se trompe de signe",
      "tone": "alerte"
     }
    ],
-   "takeaway": "L'accélération depuis 2017 est probable (p = 0,07), pas certaine. La dette est le point à suivre : +20 points de PIB en cinq ans, pendant la suspension des règles.",
+   "takeaway": "L'accélération depuis 2017 est probable (p = 0,07), pas certaine. La dette est le point à suivre, avec les prêts aux entreprises publiques.",
    "source": "Source : FMI (WEO), Banque mondiale (WDI) ; calculs de l'auteur."
   },
   {
@@ -47,7 +47,7 @@
     "bullets": [
      "Croissance : 4,4 % puis 6,3 %, avec les deux sources",
      "Inflation stable autour de 2 % depuis 1998",
-     "Déficit sous 3 % du PIB à l'échéance de 2019",
+     "Déficit de 0,5 % du PIB en 2019, l'année visée",
      "Inflation du Bénin liée à celle des partenaires"
     ]
    },
@@ -70,6 +70,7 @@
    "bullets": [
     "Une rupture retenue par le critère BIC, avec le FMI comme avec la Banque mondiale",
     "Test supF : p = 0,07, vrai à 10 % seulement",
+    "Début incertain : entre 2012 et 2026",
     "Avant 1990, les deux sources se contredisent : la rupture de 1989 est un artefact"
    ],
    "alt": "Croissance du Bénin et moyennes par régime",
@@ -93,30 +94,29 @@
   },
   {
    "type": "image",
-   "title": "En direct, le filtre HP se trompe de signe dans 28 % des années",
+   "title": "Arrêté à chaque date, le filtre HP se trompe de signe dans 28 % des années",
    "image": "D:\\Projets\\10_Portfolio\\etudes_de_cas\\benin-macro-diagnostic-uemoa\\figures\\03_hp_temps_reel.png",
    "ratio": 0.5813,
    "heading": "Pourquoi 2024 est le moins sûr",
    "bullets": [
     "Révision moyenne : 1,3 point de PIB",
     "La dernière année manque de données « après »",
-    "Toujours afficher une fourchette"
+    "Données corrigées d'aujourd'hui, pas celles de l'époque"
    ],
-   "alt": "Écart HP en temps réel contre final",
+   "alt": "Écart HP arrêté à chaque date contre final",
    "boxSize": 12,
    "source": "Source : FMI (WEO), Banque mondiale (WDI) ; calculs de l'auteur."
   },
   {
    "type": "image",
-   "title": "Le déficit est passé sous 3 % du PIB en 2018 et 2019, l'échéance de la phase de convergence",
+   "title": "Le déficit revient à 3 % du PIB en 2018, puis à 0,5 % en 2019, l'année visée par le Pacte",
    "image": "D:\\Projets\\10_Portfolio\\etudes_de_cas\\benin-macro-diagnostic-uemoa\\figures\\04_solde_budgetaire_seuil.png",
    "ratio": 0.5813,
    "heading": "Critère clé du Pacte",
    "bullets": [
-    "Règles suspendues depuis avril 2020",
-    "2024 : 3,1 % du PIB (définition du FMI)",
-    "Dette : 40 % du PIB en 2019, 60 % en 2024",
-    "Inflation et dette restent sous les seuils"
+    "Règles suspendues depuis avril 2020 ; nouveau pacte signé le 22 octobre 2026, d'autres signatures attendues",
+    "2021 : 7,2 % avec les prêts aux entreprises publiques, 2,5 % sans",
+    "2024 : 3,1 % de l'ancien PIB, environ 2,6 % du nouveau"
    ],
    "alt": "Solde budgétaire du Bénin contre le seuil",
    "boxSize": 12,
@@ -124,14 +124,15 @@
   },
   {
    "type": "image",
-   "title": "Depuis 2020, au plus 1 État sur 8 respecte les trois critères",
+   "title": "De 2015 à 2019, l'Union ne réunit les conditions du Pacte qu'en 2019",
    "image": "D:\\Projets\\10_Portfolio\\etudes_de_cas\\benin-macro-diagnostic-uemoa\\figures\\05_masse_critique.png",
    "ratio": 0.5813,
    "heading": "Masse critique",
    "bullets": [
-    "Atteinte en 2006, 2007, 2010, 2013, 2014, 2019",
     "Seuil : 4 États pesant 65 % du PIB",
-    "Seuils du texte de 2015, sans assouplissements"
+    "2019 : 4 États et 65,6 %, de justesse",
+    "2025 : deuxième fois, selon le Conseil des ministres",
+    "Gris : hors phase, simple repère"
    ],
    "alt": "Nombre d'États respectant les trois critères",
    "boxSize": 12,
@@ -187,23 +188,23 @@
    "title": "Quatre recommandations",
    "bullets": [
     {
-     "text": "Direction du budget : suivre le déficit et la dette chaque trimestre, les règles devant s'appliquer de nouveau.",
+     "text": "Finances publiques : suivre la dette, le déficit et les prêts aux entreprises publiques.",
      "bold": true
     },
     {
-     "text": "Le déficit n'est passé sous 3 % qu'en 2018. La dette a pris 20 points de PIB en cinq ans ; il reste 9,5 points avant le seuil de 70 %.",
+     "text": "Avec le nouveau PIB, la dette de 2024 est à environ 19 points sous le seuil de 70 %. Cette marge vient en partie d'un changement de mesure.",
      "p": true
     },
     {
-     "text": "Cellule de conjoncture : ne jamais publier un écart de production avec un seul filtre, ni sans fourchette.",
+     "text": "Économistes : ne jamais publier un écart de production avec un seul filtre.",
      "bold": true
     },
     {
-     "text": "Afficher le HP et Hamilton côte à côte, avec une marge d'erreur de l'ordre de 1,3 point de PIB.",
+     "text": "Afficher le HP et Hamilton côte à côte, et rappeler que le HP est révisé de 1,3 point en moyenne.",
      "p": true
     },
     {
-     "text": "Cellule de conjoncture : parler d'une « accélération probable depuis 2017 », pas d'un nouveau régime.",
+     "text": "Économistes : parler d'une « accélération probable », pas d'un nouveau régime.",
      "bold": true
     },
     {
@@ -211,15 +212,15 @@
      "p": true
     },
     {
-     "text": "Service des statistiques : prendre l'inflation des partenaires de l'UEMOA comme premier repère, pas celle du Nigeria.",
+     "text": "Prévision des prix : prendre l'inflation des partenaires de l'UEMOA comme premier repère, pas celle du Nigeria.",
      "bold": true
     },
     {
-     "text": "Un point d'inflation de plus chez les partenaires va avec environ 0,7 point de plus au Bénin. L'année 2022 reste un cas à expliquer, avec des données mensuelles.",
+     "text": "Un point de plus chez les partenaires va avec environ 0,7 point de plus au Bénin.",
      "p": true
     }
    ],
-   "source": "Chaque recommandation est liée à l'équipe qui peut agir."
+   "source": "Le détail est dans la note et le rapport."
   },
   {
    "type": "bullets",
@@ -227,7 +228,8 @@
    "bullets": [
     "35 années de données : peu de puissance statistique",
     "Les sources se contredisent avant 1990 : analyse principale depuis 1990",
-    "Solde du FMI proche, pas identique, au solde du Pacte ; 2024 dépasse le seuil de 0,1 point",
+    "Ratios en ancien PIB ; ceux en nouveau PIB sont nos conversions, pas des chiffres officiels",
+    "Solde du Pacte vérifié pour le Bénin seulement, pas pour les sept autres pays",
     "Pas de cause démontrée : seulement des régularités",
     "Étude de cas fictive : aucune position officielle"
    ],

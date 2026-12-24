@@ -51,8 +51,8 @@ lisez <- data.frame(Rubrique = c("Objet", "Sources", "Données brutes", "Donnée
               "Feuille « Données brutes » : valeurs telles que publiées par les sources, au format long, sans aucun retrait. Elle contient aussi les projections jusqu'en 2031.",
               "Feuille « Données nettoyées » : huit pays de l'UEMOA et le Nigeria, un tableau large par année, avec le statut de chaque année (observé, estimation, projection). Aucune valeur n'est modifiée.",
               "Observé jusqu'en 2024. 2025 est une estimation. 2026 et après sont des projections du FMI et ne servent à aucune estimation statistique.",
-              "Dans la feuille « Bénin, marges », les marges et le nombre de critères respectés sont calculés par formules.",
-              "Données annuelles : environ 45 observations par pays. Les résultats statistiques sont indicatifs, voir le rapport."))
+              "Dans la feuille « Bénin, marges », le solde de 2021 à 2024 est celui du rapport 2026 du FMI, prêts nets aux entreprises publiques compris. Les marges et le nombre de critères respectés sont calculés par formules.",
+              "Dette et solde en pourcentage de l'ancien PIB, sauf dans la feuille « Dette, deux PIB ». Données annuelles : environ 45 observations par pays. Les résultats statistiques sont indicatifs, voir le rapport."))
 ajoute("Lisez-moi", lisez, c(22, 120))
 ajoute("Données brutes", long |> arrange(variable, pays, annee) |> transmute(variable, pays, annee, valeur, source), c(34, 8, 8, 12, 8))
 clean <- p |> arrange(pays, annee) |> mutate(statut = ifelse(annee <= FIN, "observé", ifelse(annee == FIN + 1, "estimation", "projection"))) |>
@@ -72,6 +72,7 @@ addStyle(wb, "Bénin, marges", corps, rows = 2:(n + 1), cols = 1:8, gridExpand =
 setColWidths(wb, "Bénin, marges", cols = 1:8, widths = c(8, 14, 22, 14, 26, 24, 24, 24)); freezePane(wb, "Bénin, marges", firstRow = TRUE)
 ajoute("Critères par pays", read.csv(file.path(TAB, "04_respect_des_criteres_par_pays.csv")))
 ajoute("Masse critique", read.csv(file.path(TAB, "05_masse_critique.csv")))
+ajoute("Dette, deux PIB", read.csv(file.path(TAB, "10_dette_benin_ancien_nouveau_pib.csv")))
 ajoute("Régimes", read.csv(file.path(TAB, "02_regimes_bai_perron.csv")))
 ajoute("Tests de rupture", read.csv(file.path(TAB, "02b_tests_de_rupture.csv")))
 ajoute("Stationnarité", read.csv(file.path(TAB, "01_stationnarite.csv")))

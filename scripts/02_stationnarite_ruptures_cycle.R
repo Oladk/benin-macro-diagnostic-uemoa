@@ -141,6 +141,15 @@ robuste <- bind_rows(
   rob_ligne(as.numeric(g90), DEB:FIN, "FMI, 1990-2024", 5),
   rob_ligne(wdi$v[wdi$annee >= DEB], wdi$annee[wdi$annee >= DEB], "Banque mondiale, 1990-2024", 5))
 write.csv(robuste, file.path(TAB, "02e_robustesse_source_et_periode.csv"), row.names = FALSE, fileEncoding = "UTF-8")
+# Incertitude sur la date de la rupture (intervalle à 95 %, il peut dépasser la fin des données) et test sans l'année 2020
+bp1 <- breakpoints(g90 ~ 1, h = 5)
+ci <- suppressWarnings(confint(bp1, breaks = 1))$confint
+v <- as.numeric(g90); sans20 <- v[(DEB:FIN) != 2020]
+write.csv(data.frame(mesure = c("Dernière année avant la rupture, borne basse à 95 %", "idem, estimation", "idem, borne haute à 95 %",
+                                "BIC sans rupture", "BIC avec une rupture", "p du test supF sans l'année 2020", "Croissance moyenne 2012-2014", "Croissance moyenne 2015-2016"),
+                     valeur = c(DEB - 1 + as.numeric(ci[1, ]), round(as.numeric(summary(bp1)$RSS["BIC", 1:2]), 1),
+                                round(sctest(sans20 ~ 1, type = "supF")$p.value, 3), round(mean(v[DEB:FIN %in% 2012:2014]), 1), round(mean(v[DEB:FIN %in% 2015:2016]) + 1e-9, 1))),
+          file.path(TAB, "02g_incertitude_date_rupture.csv"), row.names = FALSE, fileEncoding = "UTF-8")
 ecart_80 <- wdi |> inner_join(data.frame(annee = 1980:FIN, fmi = as.numeric(g)), by = "annee") |>
   mutate(ecart = v - fmi) |> filter(annee <= 1989)
 write.csv(transmute(ecart_80, annee, banque_mondiale = round(v, 1), fmi = round(fmi, 1), ecart_points = round(ecart, 1)),

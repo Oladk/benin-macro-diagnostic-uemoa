@@ -10,10 +10,17 @@ suppressPackageStartupMessages({ library(mFilter); library(sandwich); library(lm
 FIN <- 2024
 p <- read.csv(file.path(CLEAN, "panel_annuel.csv")) |> filter(annee <= FIN)
 
+# Bénin : solde global dons compris du rapport 2026 du FMI (prêts nets aux entreprises publiques inclus) et PIB en nouvelle base
+comp <- read.csv("data/sources_complementaires.csv")
+
 # ---------- 1. Critères de premier rang (Acte additionnel 01/2015, art. 7) ----------
 # Seuils du texte : inflation moyenne annuelle <= 3 %, solde budgétaire global dons compris >= -3 % du PIB, dette <= 70 % du PIB.
 # Les assouplissements temporaires décidés depuis 2020 ne sont pas appliqués : on lit le texte tel qu'il est écrit.
-crit <- p |> filter(pays %in% PAYS_UEMOA, annee >= 2005) |>
+# Pour le Bénin de 2021 à 2024, le solde suit la définition du Pacte (dons et prêts nets compris). Cette correction n'est pas faite
+# pour les sept autres pays, faute d'avoir vérifié leurs rapports.
+sol_ben <- comp |> filter(!is.na(solde_global_dons_compris_pct_pib)) |> transmute(pays = "BEN", annee, solde_pacte = solde_global_dons_compris_pct_pib)
+crit <- p |> filter(pays %in% PAYS_UEMOA, annee >= 2005) |> left_join(sol_ben, by = c("pays", "annee")) |>
+  mutate(solde_budgetaire_pct_pib = coalesce(solde_pacte, solde_budgetaire_pct_pib)) |>
   transmute(pays, annee, inflation = inflation_weo, solde = solde_budgetaire_pct_pib, dette = dette_pct_pib,
             pib_usd = pib_nominal_milliards_usd,
             ok_inflation = inflation <= 3, ok_solde = solde >= -3, ok_dette = dette <= 70) |>
@@ -44,8 +51,23 @@ mc <- crit |> group_by(annee) |>
   summarise(etats_3_criteres = sum(tous_respectes, na.rm = TRUE),
             part_pib_pct = round(100 * sum(pib_usd[tous_respectes %in% TRUE], na.rm = TRUE) / sum(pib_usd, na.rm = TRUE), 1),
             etats_donnees_manquantes = sum(!donnees_completes), .groups = "drop") |>
-  mutate(masse_critique = etats_3_criteres >= 4 & part_pib_pct >= 65)
+  # Le verdict n'a de sens que pour la phase de convergence du Pacte de 2015 (2015 à 2019) : avant, les critères étaient différents ;
+  # depuis avril 2020, les règles sont suspendues.
+  mutate(masse_critique = ifelse(annee >= 2015 & annee <= 2019, ifelse(etats_3_criteres >= 4 & part_pib_pct >= 65, "oui", "non"), "hors phase de convergence"))
 write.csv(mc, file.path(TAB, "05_masse_critique.csv"), row.names = FALSE, fileEncoding = "UTF-8")
+
+# ---------- 2 bis. La dette du Bénin : ancien et nouveau PIB, et ce qui explique la hausse ----------
+b <- p |> filter(pays == "BEN", annee >= 2018) |> inner_join(comp, by = "annee") |> arrange(annee) |>
+  mutate(pib_ancien = pib_nominal_milliards_usd * taux_change_fcfa_par_dollar, ratio = pib_nouvelle_base_milliards_fcfa / pib_ancien)
+ben_sol <- crit |> filter(pays == "BEN") |> dplyr::select(annee, solde)
+dette <- b |> inner_join(ben_sol, by = "annee") |>
+  transmute(annee, dette_ancien_pib = dette_pct_pib, dette_nouveau_pib = round(dette_pct_pib / ratio, 1),
+            solde_ancien_pib = solde, solde_nouveau_pib = round(solde / ratio, 1), nouveau_sur_ancien_pib = round(ratio, 3),
+            effet_deficit = -solde, effet_croissance_du_pib = lag(dette_pct_pib) * (lag(pib_ancien) / pib_ancien - 1),
+            non_explique = dette_pct_pib - lag(dette_pct_pib) - effet_deficit - effet_croissance_du_pib) |>
+  filter(annee >= 2019) |> mutate(across(c(effet_deficit, effet_croissance_du_pib, non_explique), \(x) round(ifelse(annee == 2019, NA, x), 3)))
+write.csv(dette, file.path(TAB, "10_dette_benin_ancien_nouveau_pib.csv"), row.names = FALSE, fileEncoding = "UTF-8")
+print(dette)
 
 # ---------- 3. Sigma-convergence de l'inflation ----------
 # On commence en 1998 : la Guinée-Bissau est entrée dans la zone en 1997 avec une inflation très élevée (1996-1997),

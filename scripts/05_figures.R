@@ -43,38 +43,37 @@ sauve(g2, "02_cycle_hp_hamilton.png")
 
 # 3. Biais de fin de série du HP
 tr <- read.csv(file.path(TAB, "03c_hp_temps_reel.csv")); bi <- read.csv(file.path(TAB, "03d_hp_biais_fin_de_serie.csv"))
-trl <- tr |> dplyr::select(annee, `Écart final (toutes les années connues)` = ecart_final, `Écart mesuré en temps réel` = ecart_temps_reel) |> pivot_longer(-annee)
+trl <- tr |> dplyr::select(annee, `Écart final (toutes les années connues)` = ecart_final, `Écart calculé en s'arrêtant à chaque année` = ecart_temps_reel) |> pivot_longer(-annee)
 g3 <- ggplot(trl, aes(annee, value, colour = name)) + geom_hline(yintercept = 0, colour = GRIS, linewidth = 0.3) + geom_line(linewidth = 0.9) +
-  scale_colour_manual(values = c("Écart final (toutes les années connues)" = BLEU, "Écart mesuré en temps réel" = ROUGE)) +
-  labs(title = paste0("En temps réel, le filtre HP donne le mauvais signe de l'écart de production dans ", bi$valeur[2], " % des années"),
-       subtitle = paste0("Écart mesuré avec les données connues à la date, comparé à l'écart final. Révision moyenne : ", dec(bi$valeur[1]), " point de PIB."),
+  scale_colour_manual(values = c("Écart final (toutes les années connues)" = BLEU, "Écart calculé en s'arrêtant à chaque année" = ROUGE)) +
+  labs(title = paste0("Quand on s'arrête à chaque année, le filtre HP donne le mauvais signe dans ", bi$valeur[2], " % des cas"),
+       subtitle = paste0("Écart de production calculé avec les données corrigées d'aujourd'hui, sans les années suivantes. Révision moyenne : ", dec(bi$valeur[1]), " point de PIB."),
        x = NULL, y = "% de la tendance", caption = paste(SRC, "Filtre HP recalculé chaque année de 2000 à 2024.")) + theme_etude
 sauve(g3, "03_hp_temps_reel.png")
 
 # 4. Solde budgétaire du Bénin contre le seuil
 bm <- read.csv(file.path(TAB, "04b_benin_marges_criteres.csv"))
-n_ok <- sum(bm$solde[bm$annee >= 2015] >= -3)
-g4 <- ggplot(bm, aes(annee, solde, fill = solde >= -3)) +
-  annotate("rect", xmin = 2019.5, xmax = 2024.5, ymin = -Inf, ymax = Inf, fill = "#ECEAE4") +
-  annotate("text", x = 2022, y = 0.8, label = "Règles suspendues\n(depuis avril 2020)", size = 3.1, colour = "#444444") +
-  geom_col(width = 0.75) +
+bm$couleur <- ifelse(bm$annee < 2015 | bm$annee > 2019, "hors", ifelse(bm$solde >= -3, "sous", "au-dela"))
+g4 <- ggplot(bm, aes(annee, solde, fill = couleur)) + geom_col(width = 0.75) +
   geom_hline(yintercept = -3, linetype = "dashed", colour = "#444444") +
-  annotate("text", x = 2005.2, y = -2.55, label = "Seuil : -3 % du PIB", hjust = 0, size = 3.3, colour = "#444444") +
-  scale_fill_manual(values = c("TRUE" = VERT, "FALSE" = ROUGE), guide = "none") +
-  labs(title = "Le Bénin passe sous le seuil de déficit en 2018 et 2019, l'échéance de la phase de convergence",
-       subtitle = "Solde budgétaire global (dons compris), % du PIB. Vert : seuil respecté. Rouge : seuil dépassé. Gris : règles de l'UEMOA suspendues.",
-       x = NULL, y = "% du PIB", caption = paste(SRC, "Critère clé du Pacte de convergence de 2015.")) + theme_etude
+  annotate("text", x = 2005.2, y = -3.35, label = "Seuil visé pour 2019 : -3 % du PIB", hjust = 0, size = 3.3, colour = "#444444") +
+  annotate("text", x = 2017, y = 0.7, label = "Phase de convergence", size = 3.1, colour = "#444444") +
+  annotate("text", x = 2022, y = 0.7, label = "Règles suspendues", size = 3.1, colour = "#444444") +
+  scale_fill_manual(values = c(sous = VERT, `au-dela` = ROUGE, hors = "#B9BEC6"), guide = "none") +
+  labs(title = "Le déficit du Bénin revient à 3 % du PIB en 2018, puis à 0,5 % en 2019, l'année visée par le Pacte",
+       subtitle = "Solde budgétaire, % de l'ancien PIB. Vert : 3 % ou moins de déficit. Rouge : plus de 3 %. Gris : hors phase de convergence.",
+       x = NULL, y = "% du PIB", caption = paste(SRC, "De 2021 à 2024 : solde global du rapport 2026 du FMI, prêts nets aux entreprises publiques compris.")) + theme_etude
 sauve(g4, "04_solde_budgetaire_seuil.png")
 
 # 5. Masse critique
 mc <- read.csv(file.path(TAB, "05_masse_critique.csv"))
 g5 <- ggplot(mc, aes(annee, etats_3_criteres, fill = masse_critique)) + geom_col(width = 0.75) +
   geom_hline(yintercept = 4, linetype = "dashed", colour = "#444444") +
-  annotate("text", x = 2005, y = 7.2, label = "Trait pointillé : seuil de la masse critique (4 États qui pèsent 65 % du PIB)", hjust = 0, size = 3.3, colour = "#444444") +
-  scale_fill_manual(values = c("TRUE" = VERT, "FALSE" = GRIS), guide = "none") + scale_y_continuous(breaks = 0:8, limits = c(0, 8)) +
-  labs(title = paste0("Depuis 2020, au plus ", max(mc$etats_3_criteres[mc$annee >= 2020]), " État sur 8 respecte les trois critères à la fois"),
-       subtitle = "Nombre d'États de l'UEMOA (sur 8) respectant à la fois l'inflation (3 %), le déficit (3 % du PIB) et la dette (70 % du PIB). Vert : masse critique atteinte.",
-       x = NULL, y = "Nombre d'États", caption = paste(SRC, "Seuils du texte de 2015 ; assouplissements temporaires non appliqués.")) + theme_etude
+  annotate("text", x = 2005, y = 7.2, label = "Trait pointillé : 4 États, qui doivent aussi peser 65 % du PIB", hjust = 0, size = 3.3, colour = "#444444") +
+  scale_fill_manual(values = c(oui = VERT, non = BLEU, `hors phase de convergence` = "#B9BEC6"), guide = "none") + scale_y_continuous(breaks = 0:8, limits = c(0, 8)) +
+  labs(title = "De 2015 à 2019, l'Union ne réunit les conditions du Pacte qu'en 2019, de justesse",
+       subtitle = "États (sur 8) respectant à la fois l'inflation, le déficit et la dette. Vert : conditions réunies. Bleu : non réunies. Gris : hors phase de convergence, à titre de repère.",
+       x = NULL, y = "Nombre d'États", caption = paste(SRC, "Seuils du texte de 2015.")) + theme_etude
 sauve(g5, "05_masse_critique.png")
 
 # 6. Dispersion de l'inflation

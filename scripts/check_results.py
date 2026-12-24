@@ -62,13 +62,23 @@ check("Écart de production HP recalculé avec statsmodels (écart maximal, poin
 # 6. Critères : déficit du Bénin 2015-2024
 bm = pd.read_csv(T / "04b_benin_marges_criteres.csv")
 n_ok = int((bm[bm.annee >= 2015].solde >= -3).sum())
-check("Bénin, déficit respecté 2015-2024 (années sur 10)", "3", str(n_ok), n_ok == 3)
+check("Bénin, déficit de 3 % ou moins, 2015-2024 (années sur 10)", "2", str(n_ok), n_ok == 2)
 n_dep = int((bm[(bm.annee >= 2015) & (bm.annee <= 2019)].solde < -3).sum())
 check("Bénin, déficit au-dessus du seuil, phase de convergence 2015-2019 (années sur 5)", "3", str(n_dep), n_dep == 3)
 cr = pd.read_csv(CLEAN / "criteres_uemoa_par_pays_annee.csv")
 nb = cr[cr.donnees_completes].groupby("annee").tous_respectes.sum()
 m = mc.set_index("annee").etats_3_criteres
 ecarts = [a for a in m.index if int(nb.get(a, 0)) != int(m[a])]
+v = mc[mc.masse_critique == "oui"]
+check("Conditions du Pacte réunies entre 2015 et 2019", "2019 seulement", ", ".join(str(a) for a in v.annee), list(v.annee) == [2019])
+co = pd.read_csv(ROOT / "data" / "sources_complementaires.csv").set_index("annee")
+ancien = ben.pib_nominal_milliards_usd * co.taux_change_fcfa_par_dollar
+conv = ben.dette_pct_pib * ancien / co.pib_nouvelle_base_milliards_fcfa
+check("Dette 2019 et 2024 en nouveau PIB, recalculée (%)", "34,2 et 51,1", f"{conv[2019]:.1f} et {conv[2024]:.1f}", proche(conv[2019], 34.2, 0.05) and proche(conv[2024], 51.1, 0.05))
+eff = sum(ben.dette_pct_pib[a - 1] * (ancien[a - 1] / ancien[a] - 1) for a in range(2020, 2025))
+defi = -bm[(bm.annee >= 2020) & (bm.annee <= 2024)].solde.sum()
+res = ben.dette_pct_pib[2024] - ben.dette_pct_pib[2019] - defi - eff
+check("Hausse de la dette 2019-2024 : déficits, croissance du PIB, non expliqué (points)", "26,6 ; -21,4 ; 14,9", f"{defi:.1f} ; {eff:.1f} ; {res:.1f}", proche(defi, 26.6, 0.05) and proche(eff, -21.4, 0.05) and proche(res, 14.9, 0.05))
 check("Masse critique : nombre d'États aux trois critères recalculé, chaque année", "20 années identiques", f"{len(m) - len(ecarts)} années identiques", not ecarts)
 
 # 7. Dispersion de l'inflation entre les 8 pays

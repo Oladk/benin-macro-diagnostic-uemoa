@@ -1,25 +1,27 @@
-# Depuis 2017, la croissance du Bénin tourne autour de 6,3 % par an, mais la dette gagne 20 points de PIB en cinq ans
+# Depuis 2017, la croissance du Bénin tourne autour de 6,3 % par an, mais la dette a augmenté plus vite que le PIB
 
-**Données réelles et publiques :** FMI (Perspectives de l'économie mondiale) et Banque mondiale (WDI), huit pays de l'UEMOA et le Nigeria, observé de 1990 à 2024. Mission fictive : le lecteur est une cellule de conjoncture d'un ministère de l'Économie. Étude indépendante, sans lien avec une administration réelle.
+**Données réelles et publiques :** FMI (Perspectives de l'économie mondiale) et Banque mondiale (WDI), huit pays de l'UEMOA et le Nigeria, observé de 1990 à 2024. Lecteur : une équipe d'économistes (cas fictif). Étude indépendante, sans lien avec une administration réelle.
 
-**La question.** La croissance du Bénin a-t-elle changé de rythme ? Où en est le pays par rapport à sa tendance ? Respecte-t-il les critères de convergence de l'UEMOA, et que fait bouger son inflation ?
+**La question.** La croissance du Bénin a-t-elle changé de rythme ? Où en est le pays par rapport à sa tendance ? Respecte-t-il les critères de convergence de l'UEMOA, et qu'est-ce qui fait bouger son inflation ?
 
 **Ce que montrent les chiffres.**
-- Croissance : 4,4 % par an de 1990 à 2016, 6,3 % de 2017 à 2024, avec le FMI comme avec la Banque mondiale. C'est probable sans être certain : le test à date inconnue donne p = 0,07. La rupture « de 1989 » que donne la seule série du FMI est un artefact : les deux sources se contredisent avant 1990.
-- Pacte de convergence : pendant la phase de convergence (2015 à 2019), le déficit dépasse 3 % du PIB en 2015, 2016 et 2017, puis passe sous le seuil en 2018 et 2019, l'échéance fixée. Les règles sont suspendues depuis avril 2020 (3,1 % en 2024, définition du FMI). La dette est passée de 40 % à 60 % du PIB entre 2019 et 2024. Depuis 2020, au plus 1 État sur 8 respecte les trois critères.
-- Mesure en direct : le filtre HP, calculé avec les seules données connues à la date, donne le mauvais signe de l'écart de production dans 28 % des années ; la révision moyenne est de 1,3 point de PIB. L'écart de 2024 est le moins sûr de la série.
+- Croissance : 4,4 % par an de 1990 à 2016, 6,3 % de 2017 à 2024, avec le FMI comme avec la Banque mondiale. C'est probable sans être certain : le test à date inconnue donne p = 0,07. Le début est incertain, entre 2012 et 2026 selon le calcul : la croissance atteignait déjà 6,1 % en 2012-2014, avant de tomber à 2,6 % en 2015-2016. La rupture « de 1989 » que donne la seule série du FMI est un artefact : les deux sources se contredisent avant 1990.
+- Dette : dans les données du FMI, elle passe de 40 % à 60 % du PIB entre 2019 et 2024. Ces chiffres utilisent l'ancien PIB. En juin 2026, le Bénin a revu la mesure de son PIB (+25,2 % pour 2023). Avec le nouveau PIB, notre calcul donne 34 % puis 51 %. La hausse reste forte : environ 17 points.
+- Déficit : il dépasse 3 % du PIB de 2015 à 2017, revient à 3 % en 2018, puis à 0,5 % en 2019, l'année visée par le Pacte de convergence. Celui de 2024 est de 3,1 % de l'ancien PIB, soit environ 2,6 % du nouveau. Les règles de l'UEMOA sont suspendues depuis avril 2020 : nous ne disons donc pas si le pays est en faute. Un nouveau pacte a été signé le 22 octobre 2026 par le président de la Conférence des chefs d'État. D'autres signatures étaient attendues.
+- Union : de 2015 à 2019, elle n'a réuni les conditions du Pacte qu'en 2019, de justesse (4 États et 65,6 % du PIB). Le Conseil des ministres de l'UEMOA indique une deuxième fois en 2025, hors de notre période.
+- Écart de production : en s'arrêtant à chaque date, mais avec les données corrigées d'aujourd'hui, le filtre HP donne le mauvais signe dans 28 % des années ; la révision moyenne est de 1,3 point de PIB. L'écart de 2024 est le moins sûr de la série.
 
 ![Croissance du PIB réel du Bénin et moyennes par régime](figures/01_croissance_regimes.png)
 
-**Recommandations** (chacune liée à l'équipe qui peut agir) :
-1. Direction du budget : suivre le déficit et la dette chaque trimestre, les règles devant s'appliquer de nouveau. Le déficit n'est passé sous 3 % qu'en 2018. La dette a pris 20 points de PIB en cinq ans ; il reste 9,5 points avant le seuil de 70 %.
-2. Cellule de conjoncture : ne jamais publier un écart de production avec un seul filtre, ni sans fourchette. Afficher le HP et Hamilton côte à côte, avec une marge d'erreur de l'ordre de 1,3 point de PIB.
-3. Cellule de conjoncture : parler d'une « accélération probable depuis 2017 », pas d'un nouveau régime. Refaire le test de rupture à chaque nouvelle année de données.
-4. Service des statistiques : prendre l'inflation des partenaires de l'UEMOA comme premier repère, pas celle du Nigeria. Un point d'inflation de plus chez les partenaires va avec environ 0,7 point de plus au Bénin. L'année 2022 reste un cas à expliquer, avec des données mensuelles.
+**Recommandations :**
+1. Finances publiques : suivre la dette, le déficit et les prêts aux entreprises publiques. Avec le nouveau PIB, la dette de 2024 est à environ 19 points sous le seuil de 70 %. Cette marge vient en partie d'un changement de mesure.
+2. Économistes : ne jamais publier un écart de production avec un seul filtre. Afficher le HP et Hamilton côte à côte, et rappeler que le HP est révisé de 1,3 point en moyenne.
+3. Économistes : parler d'une « accélération probable », pas d'un nouveau régime. Refaire le test de rupture à chaque nouvelle année de données.
+4. Prévision des prix : prendre l'inflation des partenaires de l'UEMOA comme premier repère, pas celle du Nigeria. Un point de plus chez les partenaires va avec environ 0,7 point de plus au Bénin.
 
 **Livrables :** [note d'une page](livrables/Note_diagnostic_macro_Benin_UEMOA.pdf) · [rapport complet](livrables/Rapport_diagnostic_macro_Benin_UEMOA.pdf) · [support de présentation](livrables/Benin_diagnostic_macro_UEMOA.pdf) ([PowerPoint](livrables/Benin_diagnostic_macro_UEMOA.pptx)) · [classeur Excel](livrables/Benin_diagnostic_macro_UEMOA.xlsx) · [journal des vérifications](docs/journal_des_controles.md)
 
-> **In short (English).** Using public IMF and World Bank annual data (1990-2024), this case study diagnoses Benin's growth and inflation and tests the WAEMU convergence criteria. Growth averaged 4,4% in 1990-2016 and 6,3% since 2017 (probable, not certain: p = 0,07). The 3%-of-GDP deficit ceiling was met in 3 of the last 10 years, and at most 1 of 8 member states meet all three criteria since 2020. A real-time Hodrick-Prescott output gap has the wrong sign in 28% of years. Everything is written in R, and reruns with one command.
+> **In short (English).** Benin's growth averaged 4.4% in 1990-2016 and 6.3% in 2017-2024. The change is likely but not certain (p = 0.07). IMF data show public debt rising from 40% to 60% of GDP between 2019 and 2024. These ratios use the old GDP series. With the GDP series revised in 2026, our estimate is 34% to 51%. During the 2015-2019 convergence phase, WAEMU met its joint conditions only in 2019. The rules were suspended in April 2020.
 
 ---
 
@@ -33,7 +35,7 @@
 
 ## 1. Le contexte
 
-Une cellule de conjoncture prépare sa note de fin d'année. Elle doit dire si la croissance a changé de rythme, si le pays respecte les critères de l'UEMOA, et ce qui explique l'inflation, avec des chiffres qui résistent à une relecture critique.
+Une équipe d'économistes (cas fictif) prépare une note de fin d'année. Elle doit dire si la croissance a changé de rythme, si le pays respecte les critères de l'UEMOA, et ce qui explique l'inflation, avec des chiffres qui résistent à une relecture critique.
 
 ## 2. Les questions et la décision éclairée
 
@@ -42,7 +44,7 @@ Une cellule de conjoncture prépare sa note de fin d'année. Elle doit dire si l
 3. Le Bénin et l'Union respectent-ils les critères du Pacte de convergence de 2015 ?
 4. Les inflations des huit pays se rapprochent-elles ? Les cycles vont-ils ensemble ? Qu'est-ce qui fait bouger l'inflation du Bénin ?
 
-Ce que cela aide à décider : quoi dire sur la croissance dans la note (« accélération probable », pas « nouveau régime »), quel indicateur budgétaire suivre en priorité, et quelle marge d'erreur afficher avec un écart de production.
+Ce que cela aide à décider : quoi dire sur la croissance dans la note (« accélération probable », pas « nouveau régime »), quel indicateur budgétaire suivre en priorité, et quelle prudence garder avec un écart de production.
 
 ## 3. Les données
 
@@ -60,7 +62,7 @@ Ce que cela aide à décider : quoi dire sur la croissance dans la note (« acc�
 - **Trois tests de stationnarité.** ADF et Phillips-Perron partent de « la série dérive », KPSS de « la série est stable ». Quand ils se contredisent, on le dit au lieu de choisir celui qui arrange.
 - **Ruptures de Bai et Perron, avec le critère BIC.** Le nombre de ruptures est choisi par les données, avec trois tests de confirmation (supF, Chow, CUSUM).
 - **Deux filtres pour l'écart de production.** Le HP (le plus courant) et Hamilton (2018, qui évite le défaut de fin de série). Un désaccord entre les deux est une information.
-- **Seuils lus tels qu'écrits.** Acte additionnel 01/2015 ; les assouplissements décidés depuis 2020 ne sont pas appliqués.
+- **Règles lues dans le texte.** L'Acte additionnel 01/2015 visait 2019 pour le déficit et la dette. Le verdict sur l'Union ne porte donc que sur 2015 à 2019.
 - **Régression avec erreurs de Newey-West et régression robuste.** Avec 27 observations, on évite de croire un seul coefficient.
 - **Outils.** R (gratuit), car c'est l'outil des services de statistique, avec Stata et SPSS qui sont payants. Python sert à la mise en page des livrables et à recalculer les chiffres clés comme contrôle.
 
@@ -71,22 +73,26 @@ Ce que cela aide à décider : quoi dire sur la croissance dans la note (« acc�
 - **Un test qui dépend du nombre de retards.** L'ADF sur la croissance rejette la dérive avec 0 ou 1 retard, pas avec 2 ou plus. C'est un manque de puissance (le Phillips-Perron rejette la dérive) ; le tableau complet est dans le rapport.
 - **Un intervalle de confiance cohérent.** Les intervalles de la régression sont calculés avec les erreurs types de Newey-West, comme les p-values.
 
+- **Un PIB mesuré autrement.** Les ratios du FMI utilisent encore l'ancien PIB. On les a aussi calculés avec le PIB revu en 2026, que publie la Banque mondiale.
+- **Un déficit trop flatteur en 2021.** Les Perspectives du FMI donnent 2,5 %. Le rapport 2026 du FMI donne 7,2 % avec les prêts de l'État aux entreprises publiques, ce qui suit la définition de l'UEMOA. C'est ce chiffre qu'on garde.
+
 ## 6. Résultats clés
 
 | Résultat | Chiffre | Où |
 |---|---|---|
 | Croissance moyenne avant et depuis 2017 | 4,4 % puis 6,3 % (supF p = 0,07) | rapport 3.2, `tables/02_regimes_bai_perron.csv` |
 | Années de déficit au-dessus du seuil, phase de convergence (2015-2019) | 3 sur 5 (2015 à 2017) | rapport 3.4, `tables/04b_benin_marges_criteres.csv` |
-| Années de masse critique atteinte, 2005-2024 | 6 sur 20 (2006, 2007, 2010, 2013, 2014, 2019) | rapport 3.4, `tables/05_masse_critique.csv` |
+| Années où l'Union réunit les conditions du Pacte, 2015-2019 | 1 sur 5 (2019, avec 65,6 % du PIB) | rapport 3.4, `tables/05_masse_critique.csv` |
+| Dette du Bénin, 2019 puis 2024 | 40,4 % puis 60,5 % (ancien PIB) ; 34,2 % puis 51,1 % (nouveau PIB, notre calcul) | rapport 3.4, `tables/10_dette_benin_ancien_nouveau_pib.csv` |
 | Accord entre les filtres HP et Hamilton | corrélation 0,66, même signe 79 % | rapport 3.3, `tables/03b_accord_des_filtres.csv` |
-| HP en temps réel : mauvais signe | 28 % des années, révision moyenne 1,3 point | rapport 3.3, `tables/03d_hp_biais_fin_de_serie.csv` |
+| HP arrêté à chaque date : mauvais signe | 28 % des années, révision moyenne 1,3 point | rapport 3.3, `tables/03d_hp_biais_fin_de_serie.csv` |
 | Dispersion de l'inflation, 1998-2009 puis 2010-2024 | 1,8 puis 1,5 point (p = 0,36) | rapport 3.5, `tables/06b_sigma_convergence.csv` |
 | Cycle du Bénin et voisins | 8 intervalles sur 8 contiennent zéro | rapport 3.5, `tables/07b_synchronisation_des_cycles.csv` |
 | Inflation des partenaires, effet sur le Bénin | 0,7 (intervalle 0,25 à 1,08) | rapport 3.6, `tables/08_inflation_benin_regression.csv` |
 
 ## 7. Graphiques
 
-Huit figures dans [`figures/`](figures) : croissance par régime, écart de production (deux filtres), HP en temps réel, solde budgétaire contre le seuil, masse critique, dispersion de l'inflation, synchronisation des cycles, inflation du Bénin et des partenaires. Chaque titre dit le message, les couleurs sont sobres (bleu marine ; rouge seulement pour un vrai problème ; vert pour un vrai point fort).
+Huit figures dans [`figures/`](figures) : croissance par régime, écart de production (deux filtres), HP arrêté à chaque date, solde budgétaire contre le seuil, masse critique, dispersion de l'inflation, synchronisation des cycles, inflation du Bénin et des partenaires. Chaque titre dit le message, les couleurs sont sobres (bleu marine ; rouge seulement pour un vrai problème ; vert pour un vrai point fort).
 
 ## 8. Interprétation et recommandations
 
@@ -95,7 +101,10 @@ Voir le haut de cette page et le chapitre 5 du [rapport](livrables/Rapport_diagn
 ## 9. Limites
 
 - Environ 35 années par pays : les tests de rupture et de racine unitaire ont peu de puissance. Ne pas rejeter ne veut pas dire que c'est vrai.
-- Le solde utilisé est celui des administrations publiques du FMI, proche mais pas identique au solde global dons compris du Pacte. Le déficit de 2024 dépasse le seuil de 0,1 point : à cette précision, un autre chiffre pourrait donner un autre verdict.
+- Le solde du Bénin de 2021 à 2024 suit la définition du Pacte. Cette vérification n'a pas été faite pour les sept autres pays.
+- Les ratios en nouveau PIB sont nos conversions, pas des chiffres officiels. La hausse de 25,2 % du PIB de 2023 est citée d'après la presse.
+- Le test du filtre HP utilise les données corrigées d'aujourd'hui, pas celles publiées à l'époque.
+- Le texte du nouveau pacte signé en octobre 2026 n'a pas été lu.
 - Les poids de la masse critique sont des PIB en dollars courants, sensibles au taux de change.
 - Le coefficient du Nigeria est négatif, instable et non expliqué. Une hypothèse (baisse du naira) n'est pas testée, faute de données de change.
 - Les projections du FMI de 2026 et après sont citées comme repère, pas comme résultat.
@@ -119,6 +128,7 @@ python scripts/run_all.py
 
 ```
 data/raw/        données téléchargées, jamais modifiées, avec MANIFEST.csv (adresse, date, SHA-256)
+data/            sources_complementaires.csv : taux de change, nouveau PIB, solde global (sources dans le fichier LISEZMOI)
 data/clean/      séries et panel propres (écrits par 01_prepare.R)
 scripts/         get_data.py, 01 à 05 en R, fix_xlsx.py, build_deliverables.py, build_readme.py, check_results.py, run_all.py
 tables/          un CSV par résultat cité
@@ -131,7 +141,7 @@ Dans le classeur Excel, la feuille « Données brutes » (valeurs telles que pub
 
 ## Description GitHub proposée
 
-La croissance du Bénin s'est probablement accélérée depuis 2017, mais la dette a gagné 20 points de PIB en cinq ans, pendant la suspension des règles de l'UEMOA. Diagnostic statistique en R, données FMI et Banque mondiale.
+La croissance du Bénin s'est probablement accélérée depuis 2017, mais la dette a augmenté plus vite que le PIB. Diagnostic statistique en R, données FMI et Banque mondiale.
 
 Topics : `data-analysis`, `r`, `statistics`, `time-series`, `econometrics`, `case-study`, `benin`, `uemoa`.
 
